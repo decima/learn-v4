@@ -4,6 +4,12 @@ subtitle: "Introduction au framework Symfony, ses composants et son écosystème
 image: "images/cover-8.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-8.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 Symfony a été créé en 2005 par Fabien Potencier pour l'entreprise SensioLabs.
 

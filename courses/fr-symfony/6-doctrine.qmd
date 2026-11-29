@@ -4,6 +4,12 @@ subtitle: "Introduction à Doctrine DBAL et ORM, deux composants essentiels pour
 image: "images/cover-6.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-6.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 Doctrine-Project est une suite de bibliothèques dont la fonction première est la manipulation de données de base de
 données.

@@ -4,6 +4,12 @@ subtitle: "Introduction au langage PHP, ses caractéristiques et son utilisation
 image: "images/cover-1.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-1.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 # Qui parmi vous fait du PHP ?
 

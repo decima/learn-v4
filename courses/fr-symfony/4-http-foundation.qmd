@@ -4,6 +4,12 @@ subtitle: "La bibliothèque HTTP Foundation de Symfony pour gérer les requêtes
 image: "images/cover-4.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-4.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 ## Symfony et HTTP Foundation
 

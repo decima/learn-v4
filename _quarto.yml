@@ -284,8 +284,8 @@ website:
             - courses/archives/eval-titanic/index.qmd
 
   page-footer:
-    left: "© 2026 h91.co — Henri Larget (CC BY 4.0)"
-    center: "Propulsé par Quarto + Typst (Web · PDF · Slides)"
+    left: "© 2026 decima — Henri Larget (CC BY 4.0)"
+    center: ""
     right:
       - text: "Par formation"
         href: formations/index.qmd
@@ -331,9 +331,9 @@ format:
     controls: true
     slide-level: 2
     transition: fade
-    width: 1280
-    height: 720
-    margin: 0.08
-    scrollable: true
+    width: 1440
+    height: 810
+    margin: 0.04
+    scrollable: false
     code-line-numbers: false
     highlight-style: github

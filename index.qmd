@@ -7,10 +7,6 @@ format:
 ---
 
 :::: {.hero-banner}
-::: {.hero-eyebrow}
-v4.h91.co · Web · PDF Typst · Slides Reveal.js
-:::
-
 # Tous mes cours, centralisés au même endroit.
 
 ::: {.lead}

@@ -4,6 +4,12 @@ subtitle: "Comprendre le protocole HTTP, son fonctionnement, ses méthodes et so
 image: "images/cover-3.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-3.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 Le protocole HTTP est un protocole de communication Client-Serveur inventé dans les années 90 pour le World-Wide-Web. La
 plupart des clients utilisant ce protocole sont les navigateurs web.

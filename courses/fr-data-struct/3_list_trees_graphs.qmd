@@ -6,11 +6,17 @@ format:
   typst: default
   revealjs:
     output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/tree_cover.jpg"
+  data-background-size: cover
+  data-background-position: center
 ---
 
-::: {.content-visible when-format="html" .action-bar}
+:::: {.content-visible when-format=\"html\"}
+::: {.content-hidden when-format=\"revealjs\" .action-bar}
 [📄 Télécharger en PDF (Typst)](3_list_trees_graphs.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](3_list_trees_graphs.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
 :::
+::::
 
 ::::: {.content-hidden when-format="revealjs"}
 
@@ -260,9 +266,10 @@ aliceScore := scores["Alice"]
 
 ---
 
+## Arbres
+
 ::::: {.columns}
 :::: {.column width="50%"}
-## Arbres
 
 Un arbre est une structure hiérarchique de nœuds. Chaque nœud est lié aux autres nœuds et peut avoir plusieurs
 enfants.

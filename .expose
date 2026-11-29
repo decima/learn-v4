@@ -1,4 +1,11 @@
 - subdomain: v4
+  run: "/home/decima/.local/bin/quarto preview --host 127.0.0.1 --port 4200 --no-browser"
   routes:
     - prefix: /
-      target: _site
+      target: localhost:4200
+
+- subdomain: edit-v4
+  run: "code-server --bind-addr 127.0.0.1:8080 --config /home/decima/.config/code-server/config.yaml /workspace/learn-v4"
+  routes:
+    - prefix: /
+      target: localhost:8080

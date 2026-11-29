@@ -4,6 +4,12 @@ subtitle: "Introduction à Twig, le moteur de templates utilisé dans Symfony po
 image: "images/cover-7.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-7.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 ## Templating
 

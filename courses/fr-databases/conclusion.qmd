@@ -7,11 +7,17 @@ format:
   typst: default
   revealjs:
     output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/conclusion_cover.jpg"
+  data-background-size: cover
+  data-background-position: center
 ---
 
-::: {.content-visible when-format="html" .action-bar}
+:::: {.content-visible when-format=\"html\"}
+::: {.content-hidden when-format=\"revealjs\" .action-bar}
 [📄 Télécharger en PDF (Typst)](conclusion.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](conclusion.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
 :::
+::::
 
 ## Un petit point sur les solutions vues en cours
 

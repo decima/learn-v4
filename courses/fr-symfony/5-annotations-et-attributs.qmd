@@ -4,6 +4,12 @@ subtitle: "Comprendre les annotations et attributs en PHP et leur utilisation da
 image: "images/cover-5.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-5.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 # **Annotations**
 

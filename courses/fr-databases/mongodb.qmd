@@ -7,11 +7,17 @@ format:
   typst: default
   revealjs:
     output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/mongodb_cover.jpg"
+  data-background-size: cover
+  data-background-position: center
 ---
 
-::: {.content-visible when-format="html" .action-bar}
+:::: {.content-visible when-format=\"html\"}
+::: {.content-hidden when-format=\"revealjs\" .action-bar}
 [📄 Télécharger en PDF (Typst)](mongodb.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](mongodb.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
 :::
+::::
 
 MongoDB (2009) est une base de données dite **NoSQL** orientée **Documents**.
 

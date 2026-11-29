@@ -7,11 +7,17 @@ format:
   typst: default
   revealjs:
     output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/neo4j_cover.jpg"
+  data-background-size: cover
+  data-background-position: center
 ---
 
-::: {.content-visible when-format="html" .action-bar}
+:::: {.content-visible when-format=\"html\"}
+::: {.content-hidden when-format=\"revealjs\" .action-bar}
 [📄 Télécharger en PDF (Typst)](neo4j.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](neo4j.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
 :::
+::::
 
 Neo4j (se lit *NEO FOR J*) (2007) est une base de données **orientée graphe** développée par la société éponyme. Elle est **ACID**
 et dispose d'une version open-source "Community" (GPLv3).
@@ -61,15 +67,17 @@ Les propriétés peuvent être attachées à des **nœuds** et à des **relation
 
 # Nœuds & Relations en Cypher
 
+## Opérations CRUD sur les nœuds
+
 ::::: {.columns}
 :::: {.column width="50%"}
-## Créer un nœud
+### Créer un nœud
 
 ```cypher
 CREATE (n:Person:Teacher {firstname: "Henri", lastname: "LARGET"})
 ```
 
-## Modifier un nœud
+### Modifier un nœud
 
 ```cypher
 MATCH (n:Teacher {firstname: "Henri"})
@@ -84,7 +92,7 @@ RETURN n
 ::::
 
 :::: {.column width="50%"}
-## Supprimer un nœud
+### Supprimer un nœud
 
 ```cypher
 // DETACH DELETE supprime aussi les relations attachées
@@ -92,7 +100,7 @@ MATCH (n:Person {firstname: "Henri"})
 DETACH DELETE n
 ```
 
-## Récupérer un nœud
+### Récupérer un nœud
 
 ```cypher
 MATCH (n:Person {firstname: "Henri"})

@@ -4,6 +4,12 @@ subtitle: "C'est quoi Composer et comment l'utiliser pour gérer les dépendance
 image: "images/cover-2.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-2.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 ## Composer c'est quoi ?
 

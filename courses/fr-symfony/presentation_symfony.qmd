@@ -3,6 +3,12 @@ title: "Symfony - Présentation du module"
 image: "images/cover-0.png"
 format:
   html: default
+  revealjs:
+    output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/cover-0.png"
+  data-background-size: cover
+  data-background-position: center
 ---
 ::::: {.columns}
 :::: {.column width="25%"}

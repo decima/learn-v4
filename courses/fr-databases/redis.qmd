@@ -7,11 +7,17 @@ format:
   typst: default
   revealjs:
     output-ext: slides.html
+title-slide-attributes:
+  data-background-image: "images/redis_cover.jpg"
+  data-background-size: cover
+  data-background-position: center
 ---
 
-::: {.content-visible when-format="html" .action-bar}
+:::: {.content-visible when-format=\"html\"}
+::: {.content-hidden when-format=\"revealjs\" .action-bar}
 [📄 Télécharger en PDF (Typst)](redis.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](redis.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
 :::
+::::
 
 ::::: {.columns}
 :::: {.column width="25%"}
@@ -43,9 +49,11 @@ Redis (2009) est une base de données **in-memory** orientée **clé-valeur** (K
 
 # Différentes structures de stockage
 
+## KV-Store & Listes
+
 ::::: {.columns}
 :::: {.column width="50%"}
-## KV-Store
+### KV-Store
 
 Pour une clé, on stocke une valeur simple.
 
@@ -55,7 +63,7 @@ GET  SET
 ::::
 
 :::: {.column width="50%"}
-## Listes (LIST)
+### Listes (LIST)
 
 Les listes sont ordonnées et sont performantes (`O(1)`) pour être lues ou modifiées à partir du début ou de la fin.
 
@@ -75,9 +83,11 @@ Note : `LSET` et `LINSERT` existent bien pour modifier/insérer au milieu d'une 
 
 ---
 
+## Sets & Sets Ordonnés
+
 ::::: {.columns}
 :::: {.column width="50%"}
-## Sets (SET)
+### Sets (SET)
 
 Les sets sont des boîtes de valeurs uniques. On peut déposer une valeur, vérifier si une valeur est dans le SET, et en
 prendre une au hasard (`SRANDMEMBER` sans la retirer, `SPOP` en la retirant).
@@ -89,7 +99,7 @@ SMEMBERS  SPOP  SRANDMEMBER
 ::::
 
 :::: {.column width="50%"}
-## Sets Ordonnés (ZSET)
+### Sets Ordonnés (ZSET)
 
 Comme les sets, les Sets Ordonnés ne peuvent contenir que des valeurs uniques. La différence est que chaque valeur possède un score qui donne l'ordre de la liste (deux valeurs peuvent avoir le même score).
 
