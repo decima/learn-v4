@@ -22,3 +22,6 @@ Thumbs.db
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Sandbox router logs
+.run-*.log

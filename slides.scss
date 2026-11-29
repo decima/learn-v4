@@ -217,27 +217,25 @@ $code-block-border-color: #090909;
   color: #090909;
 }
 
-/* Cover image title slide (v3 spirit with frosted glass card) */
+/* Cover image title slide (v3 spirit with crisp translucent card) */
+.reveal .slides {
+  z-index: 2;
+}
+
 .reveal .slides section#title-slide[data-background-image] {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 2rem 2.5rem !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  padding: 1.8rem 2.4rem !important;
   border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  max-width: 82%;
-  margin: 0 auto !important;
-  left: 0;
-  right: 0;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
 .reveal .slides section#title-slide[data-background-image] h1.title {
-  color: #0f172a;
-  margin-bottom: 0.4em;
+  color: #0f172a !important;
+  margin-bottom: 0.35em;
 }
 
 .reveal .slides section#title-slide[data-background-image] p.subtitle {
-  color: #334155;
+  color: #334155 !important;
   margin-bottom: 0;
 }
