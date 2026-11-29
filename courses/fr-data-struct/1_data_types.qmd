@@ -1,0 +1,197 @@
+---
+title: "Types de données"
+subtitle: "Ce cours introduit les types de données et leur importance en programmation. Il couvre les types primitifs comme les entiers, les flottants, les booléens et les caractères, ainsi que les types composés tels que les tableaux et les enregistrements. Il explore également les structures de données comme les listes, les arbres et les graphes, en mettant l'accent sur leur rôle dans la résolution algorithmique de problèmes."
+image: "images/data_types_cover.jpg"
+format:
+  html: default
+  typst: default
+  revealjs:
+    output-ext: slides.html
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](1_data_types.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](1_data_types.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
+:::
+
+::::: {.content-hidden when-format="revealjs"}
+
+::: {.credits .content-hidden when-format="typst"}
+Photo de <a href="https://unsplash.com/fr/@evitka?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">E. Vitka</a> sur <a href="https://unsplash.com/fr/photos/un-lapin-en-peluche-blanc-assis-sur-un-banc-vert-5tbFWFbM72A?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
+:::
+
+:::::
+
+::::: {.columns}
+:::: {.column width="67%"}
+## Qu'est-ce qu'un programme ?
+
+Un programme est une suite d'instructions qui spécifie étape par étape, de manière non ambiguë, des représentations de
+données et des calculs. Les instructions sont destinées à manipuler les données lors de l'exécution du programme.
+
+::: {.callout-important title="Algorithms + Data structures = Programs"}
+[Niklaus Wirth](https://en.wikipedia.org/wiki/Niklaus_Wirth) - 1976
+:::
+::::
+
+:::: {.column width="33%"}
+![Niklaus Wirth](images/nwirth.png)
+
+::: {.small-text}
+**Niklaus Wirth** - 1934-2024  
+Professeur d'informatique suisse, inventeur de plusieurs langages de programmation comme le Pascal, le Modula-2 et
+l'Oberon.
+:::
+
+::::
+
+:::::
+
+---
+
+## Algorithmes
+
+**Un algorithme est une suite finie et non-ambiguë d'opérations ou d'instructions permettant de résoudre un problème**
+
+- Provient du nom du mathématicien persan Al-Khawarizmi (±820), le père de l'algèbre
+- Un problème algorithmique est souvent formulé comme la transformation d'un ensemble de valeurs, d'entrée, en un nouvel
+  ensemble de valeurs, de sortie
+
+::: {.incremental}
+**Quelques exemples ?**
+
+- **Une recette de cuisine ( ingrédients -> plat préparé )**
+- **La recherche dans un dictionnaire ( mot -> définition )**
+:::
+
+---
+
+## Les structures de données
+
+Différentes structures de données existent pour des données différentes ou répondant à des contraintes algorithmiques
+différentes :
+
+::::: {.columns}
+:::: {.column width="33%" .fragment}
+Structures finies :
+
+- constantes,
+- **variables**,
+- **enregistrements**/**structures composées finies** (ligne d'un tableau);
+::::
+
+:::: {.column width="33%" .fragment}
+Structures indexées :
+
+- **tableaux** (sur `[0..n-1]`),
+- tableaux multidimensionnels (e.g. tableaux bidimensionnels : sur `[0..n-1, 0..m-1]` ; sinon, tableaux de tableaux :
+  sur `[0..n-1][0..m-1]`),
+- tableaux associatifs (maps / dictionnaires),
+- vecteurs ;
+::::
+
+:::: {.column width="34%" .fragment}
+Structures récursives :
+
+- **listes**
+- **arbres**,
+- **graphes**.
+::::
+
+:::::
+
+---
+
+## Types de données
+
+Un **type de données** est un ensemble de valeurs et d'opérations définies sur ces valeurs. Il permet de décrire la
+nature
+des données manipulées dans un programme. Les types de données sont essentiels pour la programmation, car ils
+définissent comment les données sont stockées, manipulées et interprétées par le programme.
+
+::::: {.columns}
+:::: {.column width="67%" .fragment}
+### Types de données primitifs
+
+- **Integer** : Représentent des nombres entiers, par exemple `1`, `2`, `-3`. En Go, `uint8` désigne un entier non signé sur 8 bits (`0` à `255`), adapté par exemple pour un âge.
+- **Float** : Représentent des nombres réels avec une partie décimale, par exemple `3.14`, `-0.001`.
+
+  ::: {.callout-caution}
+  Attention aux problèmes d'arrondi avec les nombres à virgule flottante ! En représentation binaire (IEEE 754), `0.1 + 0.2` vaut `0.30000000000000004` (`0.1 + 0.2 !== 0.3`). Pour manipuler des montants financiers (ex. `857,65 €`), on privilégie un entier en **centimes** (`85765`).
+  :::
+
+- **Bool** : Représentent des valeurs de vérité, soit vrai (`true`) soit faux (`false`).
+- **Char** : Représentent un caractère unique, par exemple `'a'`, `'Z'`, `'3'`. En Go, le type `rune` représente un point de code Unicode (y compris les accents et emojis).
+- **String** : Représentent une chaîne de caractères (texte), par exemple `"Bonjour"`. En Go, `string` est une séquence immuable d'octets encodés en UTF-8.
+::::
+
+:::: {.column width="33%"}
+```go
+type Age uint8        // entier 0..255
+type Pi float64       // flottant 64 bits
+type IsStudent bool   // booléen
+type Initial rune     // caractère Unicode
+type Greeting string  // chaîne de caractères
+```
+::::
+
+:::::
+
+---
+
+## Types de données composés
+
+Les types de données composés sont des structures qui regroupent plusieurs valeurs ou types de données. Ils permettent
+de
+créer des structures plus complexes et de modéliser des données de manière plus efficace.
+
+::::: {.columns}
+:::: {.column width="67%"}
+### Tableaux
+
+Un tableau est une collection d'éléments de même type, organisés de manière contiguë en mémoire. Les éléments sont
+indexés, ce qui permet un accès rapide à chaque élément.
+
+En Go, on distingue le **tableau de taille fixe** (`[5]int`, taille connue à la compilation) du **slice dynamique** (`[]int`, vue redimensionnable sur un tableau sous-jacent).
+::::
+
+:::: {.column width="33%"}
+```go
+// Tableau de taille fixe (5 éléments)
+type Ages [5]int
+
+// Slice dynamique (taille variable)
+type DynamicAges []int
+```
+::::
+
+:::::
+
+::::: {.columns}
+:::: {.column width="33%"}
+```go
+type Person struct {
+    Name      string
+    Age       uint8
+    IsStudent bool
+}
+```
+::::
+
+:::: {.column width="67%"}
+### Enregistrements
+
+Un enregistrement est une structure qui regroupe plusieurs champs de types différents. Chaque champ a un nom et un type
+de données associé. Les enregistrements sont utilisés pour représenter des objets complexes.
+::::
+
+:::::
+
+---
+
+## Qu'est-ce qui motive la définition d'une structure d'une forme ou d'une autre ?
+
+::: {.incremental}
+- La donnée en **entrée**
+- La donnée **attendue en sortie**
+- Le **traitement** même de la donnée
+:::

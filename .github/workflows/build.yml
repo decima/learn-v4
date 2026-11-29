@@ -1,0 +1,36 @@
+name: Build & Audit Quarto Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Generate syllabi & polycopiés
+        run: |
+          python3 scripts/generate_syllabi.py
+          python3 scripts/generate_polycopies.py
+
+      - name: Audit sources & tp-infra
+        run: python3 scripts/audit_site.py
+
+      - name: Render Quarto site (HTML + PDF Typst + Slides)
+        run: quarto render

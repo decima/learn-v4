@@ -1,0 +1,33 @@
+---
+title: "École by CCI — 3e année"
+subtitle: "Développement Web Backend avec PHP 8 & Symfony"
+format:
+  html:
+    toc: false
+---
+
+### Module dispensé
+
+:::: {.module-cards}
+
+::: {.module-card .accent-web}
+::: {.module-meta}
+WEB BACKEND · PHP 8 & SYMFONY 7
+:::
+### 🐘 Symfony & PHP moderne
+Mise à niveau PHP 8, Composer, protocole HTTP & HttpFoundation, Attributs PHP, Doctrine ORM, Twig, architecture Symfony et projet applicatif complet.
+
+[🚀 Accéder au cours](../../../courses/fr-symfony/index.qmd){.btn .btn-primary .btn-sm} [📝 Évaluation](../../../courses/fr-symfony/evaluation.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::: {.module-card .accent-web}
+::: {.module-meta}
+EXERCICES BONUS · POO
+:::
+### 🧩 Exercices bonus — POO & Design Patterns
+Exercices complémentaires (pattern Observer, architecture orientée objet) destinés aux étudiants les plus rapides.
+
+[🧩 Voir les exercices](../../../courses/fr-poo/index.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::::

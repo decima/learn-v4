@@ -1,0 +1,90 @@
+---
+title: "4 — GNU/Linux Avancé"
+subtitle: "Monitoring, tests de charge, pare-feu UFW, Cron et maintenance serveur"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](4-linux-avance.pdf){.btn .btn-primary .btn-sm}
+:::
+
+Ce chapitre synthétise le programme du module **GNU/Linux Avancé** (MyDigitalSchool) : superviser un serveur en production, éprouver sa résistance sous charge et assurer sa maintenance quotidienne.
+
+## Objectifs pédagogiques
+
+### 1. Mettre en place des outils de monitoring et d'alerting
+
+- Utilisation d'outils de monitoring **CPU**, **mémoire** et **débits disque/réseau** (`htop`, `vmstat`, `iostat`, `iotop`, `ss`, `iftop`, Prometheus + Grafana)
+- Monitoring de l'activité du **pare-feu** (`ufw`, `iptables` / `nftables`, journaux `/var/log/ufw.log`)
+- Monitoring de la **bande passante** et détection d'anomalies / alertes
+
+### 2. Réaliser des tests de charge
+
+- **Tests de charge système** : stresser CPU, RAM et I/O disque (`stress-ng`, `fio`, `sysbench`) pour observer le comportement du noyau et des limites ressources
+- **Tests de charge applicative** : simuler un trafic HTTP réaliste (`k6`, `wrk`, `ab`, `locust`, `hey`) pour identifier les goulots d'étranglement avant la mise en production
+
+### 3. Assurer la maintenance d'un serveur
+
+- **Analyse des logs** : `journalctl` (`systemd`), `/var/log/`, `logrotate`, centralisation avec la **Stack ELK** (Elasticsearch, Logstash, Kibana) ou Graylog
+- **Systèmes de fichiers et montage (`fstab`)** : `/etc/fstab`, UUIDs (`blkid`), `mount` / `umount`, `df -h`, `du -sh`
+- **Tâches planifiées (`crontab` & systemd timers)** : syntaxe cron (`minute heure jour mois jour_semaine`), gestion des sorties et alertes
+- **Séquence de boot** : UEFI/BIOS → GRUB → Noyau Linux (`initramfs`) → `systemd` (cibles, services, `systemd-analyze`)
+
+## Déroulé pédagogique
+
+| Séance | Thématique | Contenus clés |
+|---|---|---|
+| Séance 1 | Monitoring & Alerting | Métriques système (CPU, RAM, réseau), pare-feu UFW, introduction Grafana |
+| Séance 2 | Tests de charge | Stress tests système & benchmarks applicatifs, analyse des goulets |
+| Séance 3 | Maintenance serveur (1/2) | Analyse des logs (`journalctl`, `/var/log`), `fstab`, disques & partitions |
+| Séance 4 | Maintenance serveur (2/2) | `crontab`, séquence de boot (`systemd`), **QCM séances 1 à 3** |
+
+## Aide-mémoire rapide
+
+### Pare-feu avec UFW (Ubuntu / Debian)
+
+```bash
+# Politique par défaut : bloquer l'entrant, autoriser le sortant
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Autoriser SSH AVANT d'activer le pare-feu !
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# Activer et vérifier
+sudo ufw enable
+sudo ufw status verbose
+```
+
+::: {.callout-warning title="Attention à SSH"}
+Sur un serveur distant, autorisez **toujours** le port SSH (`sudo ufw allow OpenSSH`) avant d'exécuter `sudo ufw enable`, sous peine de vous verrouiller hors de la machine !
+:::
+
+### Tâches planifiées avec `crontab`
+
+```bash
+# Éditer la crontab de l'utilisateur courant
+crontab -e
+
+# Exemple : sauvegarde tous les jours à 03h30
+30 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1
+```
+
+Utilisez [crontab.guru](https://crontab.guru/) pour vérifier vos expressions cron.
+
+## Modalités d'évaluation
+
+- **QCM** individuel portant sur les séances 1 à 3.
+- **Projet en groupe de 2 ou 3** : mise en place d'une **Stack ELK** (Elasticsearch, Logstash, Kibana) complète pour centraliser et visualiser les logs d'un serveur Linux.
+
+## Ressources recommandées
+
+- [Grafana — The open observability platform](https://grafana.com/) & [Grafana Metrics](https://grafana.com/metrics/)
+- [Graylog — Centralized Log Management](https://www.graylog.org/)
+- [How To Set Up a Firewall with UFW on Ubuntu — DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-20-04)
+- [ELK Stack Tutorial: Elasticsearch, Logstash & Kibana](https://www.guru99.com/elk-stack-tutorial.html)
+- [Crontab.guru — Éditeur d'expressions cron](https://crontab.guru/)

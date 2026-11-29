@@ -1,0 +1,59 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+$font-family-sans-serif: "Plus Jakarta Sans", system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
+$presentation-heading-font: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+$presentation-heading-color: #0f172a;
+$presentation-font-size-root: 30px;
+$link-color: #4f46e5;
+$code-block-font-size: 0.64em;
+
+/*-- scss:rules --*/
+.reveal {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.reveal h1, .reveal h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.reveal h2 {
+  border-bottom: 3px solid #4f46e5;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+.reveal .centered {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.reveal .big-question {
+  font-family: $presentation-heading-font;
+  font-size: 1.65em;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0.6em 0;
+  line-height: 1.25;
+}
+
+.reveal .small-text {
+  font-size: 0.7em;
+  opacity: 0.85;
+}
+
+.reveal pre code {
+  max-height: 460px;
+  border-radius: 8px;
+}
+
+.reveal img {
+  max-height: 470px;
+  object-fit: contain;
+}
+
+.reveal table {
+  font-size: 0.72em;
+}

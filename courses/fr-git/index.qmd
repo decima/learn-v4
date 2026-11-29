@@ -1,0 +1,26 @@
+---
+title: "Git & GitHub"
+subtitle: "Gestion de versions décentralisée et collaboration"
+toc: false
+format: html
+---
+
+Ce module présente les fondamentaux de la gestion de versions avec **Git** et de la collaboration sur **GitHub**, depuis l'initialisation d'un dépôt local jusqu'au travail en branches, la résolution de conflits et la publication distante.
+
+## Cours
+
+| # | Chapitre | Web | PDF (Typst) |
+|---|---|---|---|
+| 1 | Introduction à Git & GitHub | [Lire](1-git.qmd) | [📄 PDF](1-git.pdf) |
+
+## Travaux Pratiques
+
+| Sujet | Web | PDF (Typst) |
+|---|---|---|
+| TP 1 — Git Profile (commandes de base, branches, merge, remote & GitHub) | [Ouvrir](exercices/1-tp-git.qmd) | [📄 PDF](exercices/1-tp-git.pdf) |
+
+## Ressources utiles
+
+- [Documentation officielle Git](https://git-scm.com/docs)
+- [GitHub Git Cheat Sheet (PDF)](images/github-git-cheat-sheet.pdf)
+- [Git Interactive Cheatsheet](https://ndpsoftware.com/git-cheatsheet.html)

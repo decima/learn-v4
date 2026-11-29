@@ -1,0 +1,32 @@
+---
+title: "Archive — PHP Bases (Gobelins B1)"
+subtitle: "Introduction au langage PHP 8, syntaxe, types, structures de contrôle et fonctions (2020-2021)"
+toc: false
+format: html
+---
+
+::: {.callout-note title="Contenu archivé"}
+Ce module est issu du cours d'initiation **PHP (Gobelins B1, 2020-2021)**. Pour un environnement PHP moderne à jour, consultez également le guide [Installer PHP](../../../guide/install_php_fr.qmd).
+:::
+
+## Cours
+
+| # | Chapitre | Web | PDF (Typst) |
+|---|---|---|---|
+| 0 | Introduction à PHP & histoire du langage | [Lire](0-intro.qmd) | [📄 PDF](0-intro.pdf) |
+| 1 | Installation et pré-requis | [Lire](1-install.qmd) | [📄 PDF](1-install.pdf) |
+| 2 | Fondamentaux (balises, scripts, commentaires) | [Lire](2-fondamentals.qmd) | [📄 PDF](2-fondamentals.pdf) |
+| 3 | Types primitifs et tableaux | [Lire](3-types.qmd) | [📄 PDF](3-types.pdf) |
+| 4 | Variables, assignation et `unset` | [Lire](4-variables.qmd) | [📄 PDF](4-variables.pdf) |
+| 5 | Opérateurs (arithmétiques, logiques, chaînes, `??`) | [Lire](5-operations.qmd) | [📄 PDF](5-operations.pdf) |
+| 6 | Structures de contrôle (conditions & boucles) | [Lire](6-structures.qmd) | [📄 PDF](6-structures.pdf) |
+| 7 | Fonctions et typage | [Lire](7-fonctions.qmd) | [📄 PDF](7-fonctions.pdf) |
+| 8 | Fonctions standards (affichage, debug, inclusions, constantes) | [Lire](8-fonctions-standards.qmd) | [📄 PDF](8-fonctions-standards.pdf) |
+
+## Travaux Pratiques
+
+| Sujet | Web | PDF (Typst) |
+|---|---|---|
+| TP 1 — Prise en main du langage (CLI, calculatrice, devine le nombre) | [Ouvrir](exercices/tp1.qmd) | [📄 PDF](exercices/tp1.pdf) |
+| TP 2 — Tic-Tac-Toe (morpion en terminal) | [Ouvrir](exercices/tp2.qmd) | [📄 PDF](exercices/tp2.pdf) |
+| TP 3 — Mon portfolio dynamique en PHP | [Ouvrir](exercices/tp3.qmd) | [📄 PDF](exercices/tp3.pdf) |

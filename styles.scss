@@ -1,0 +1,274 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+$font-family-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+$headings-font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+$headings-font-weight: 700;
+
+$primary: #4f46e5;
+$secondary: #475569;
+$success: #059669;
+$info: #0284c7;
+$warning: #d97706;
+$danger: #e11d48;
+$link-color: #4f46e5;
+$link-hover-color: #3730a3;
+$border-radius: 0.6rem;
+$border-radius-lg: 0.9rem;
+
+/*-- scss:rules --*/
+:root {
+  --h91-accent-data: #4f46e5;
+  --h91-accent-web: #7c3aed;
+  --h91-accent-ops: #0d9488;
+  --h91-accent-guides: #d97706;
+  --h91-accent-archive: #64748b;
+  --h91-surface: #ffffff;
+  --h91-surface-soft: #f8fafc;
+  --h91-border: #e2e8f0;
+  --h91-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --h91-shadow-hover: 0 8px 28px rgba(79, 70, 229, 0.12);
+}
+
+body.quarto-dark {
+  --h91-surface: #111827;
+  --h91-surface-soft: #1e293b;
+  --h91-border: #334155;
+  --h91-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --h91-shadow-hover: 0 8px 28px rgba(99, 102, 241, 0.22);
+
+  a {
+    color: #818cf8;
+  }
+  a:hover {
+    color: #a5b4fc;
+  }
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .title {
+  font-family: $headings-font-family;
+  letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.navbar {
+  border-bottom: 1px solid var(--h91-border);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-family: $font-family-monospace;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.15rem;
+}
+
+/* Sidebar */
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar-navigation .sidebar-item a.active {
+  font-weight: 600;
+  border-radius: 0.45rem;
+}
+
+/* Hero Banner */
+.hero-banner {
+  position: relative;
+  padding: 2.5rem 2.25rem;
+  border-radius: 1.1rem;
+  margin-bottom: 2.25rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(79, 70, 229, 0.16), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(13, 148, 136, 0.12), transparent 45%),
+    var(--h91-surface-soft);
+  border: 1px solid var(--h91-border);
+  box-shadow: var(--h91-shadow);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: $font-family-monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.12);
+  color: #4f46e5;
+  margin-bottom: 0.85rem;
+}
+
+body.quarto-dark .hero-eyebrow {
+  background: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
+}
+
+.hero-banner h1 {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  font-size: 2.2rem;
+  line-height: 1.15;
+}
+
+.hero-banner p.lead {
+  font-size: 1.08rem;
+  opacity: 0.88;
+  max-width: 68ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Discipline headers */
+.discipline-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--h91-border);
+}
+
+.discipline-badge {
+  font-family: $font-family-monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.badge-data { background: var(--h91-accent-data); }
+.badge-web { background: var(--h91-accent-web); }
+.badge-ops { background: var(--h91-accent-ops); }
+.badge-guides { background: var(--h91-accent-guides); }
+.badge-archive { background: var(--h91-accent-archive); }
+
+/* Module Cards */
+.module-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.15rem;
+  margin: 1.15rem 0 2rem;
+}
+
+.module-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--h91-border);
+  border-top: 4px solid var(--h91-accent-data);
+  border-radius: 0.85rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--h91-surface);
+  box-shadow: var(--h91-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.module-card.accent-web { border-top-color: var(--h91-accent-web); }
+.module-card.accent-ops { border-top-color: var(--h91-accent-ops); }
+.module-card.accent-guides { border-top-color: var(--h91-accent-guides); }
+.module-card.accent-archive { border-top-color: var(--h91-accent-archive); }
+
+.module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--h91-shadow-hover);
+}
+
+.module-card h3 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.module-card p:last-child {
+  margin-bottom: 0;
+}
+
+.module-meta {
+  font-family: $font-family-monospace;
+  font-size: 0.76rem;
+  opacity: 0.72;
+  margin-bottom: 0.5rem;
+}
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.7rem;
+  background: var(--h91-surface-soft);
+  border: 1px solid var(--h91-border);
+  align-items: center;
+}
+
+.action-bar p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Qualiopi Summary Box */
+.qualiopi-box {
+  padding: 1.15rem 1.35rem;
+  border-radius: 0.8rem;
+  background: var(--h91-surface-soft);
+  border: 1px solid var(--h91-border);
+  border-left: 4px solid $primary;
+  margin-bottom: 1.5rem;
+}
+
+/* Tables */
+table.table, .quarto-container table {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Code blocks */
+div.sourceCode {
+  border-radius: 0.65rem;
+  border: 1px solid var(--h91-border);
+}
+
+pre code {
+  font-size: 0.87rem;
+}
+
+/* Helpers */
+.centered {
+  text-align: center;
+  margin: 1.5rem auto;
+}
+
+.small-text {
+  font-size: 0.85rem;
+  opacity: 0.82;
+}
+
+.credits {
+  font-size: 0.76rem;
+  opacity: 0.62;
+  margin-bottom: 1rem;
+}
+
+.columns {
+  gap: 1.5rem;
+  align-items: flex-start;
+}

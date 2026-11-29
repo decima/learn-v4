@@ -1,0 +1,4 @@
+- subdomain: v4
+  routes:
+    - prefix: /
+      target: _site

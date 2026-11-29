@@ -1,0 +1,174 @@
+---
+title: "Cours par discipline"
+subtitle: "Catalogue complet et centralisé de tous les modules, travaux pratiques, guides et archives."
+page-layout: full
+toc: true
+format:
+  html: default
+---
+
+Vous cherchez un **déroulé pédagogique imprimable (Qualiopi)** pour une école spécifique ? Rendez-vous sur la page [🎓 Par formation](../formations/index.qmd).
+
+---
+
+## Données & Algorithmique
+
+:::: {.module-cards}
+
+::: {.module-card}
+::: {.module-meta}
+2 JOURS (14H) · WEB · PDF · SLIDES
+:::
+### 🧱 Structures de données
+Types primitifs/composites, encodage, formats d'échange (JSON, XML, CSV, YAML, TOML, SVG, Markdown), listes, piles, files, HashMap, arbres, graphes & Big O.
+
+[Ouvrir le module](fr-data-struct/index.qmd){.btn .btn-primary .btn-sm} [📄 Polycopié PDF](fr-data-struct/polycopie-structures-de-donnees.pdf){.btn .btn-outline-primary .btn-sm} [📋 Déroulé CCI](../formations/CCI/2/data-structures.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::: {.module-card}
+::: {.module-meta}
+3 JOURS (21H) · 5 SGBD · WEB · PDF · SLIDES
+:::
+### 🗄️ Bases de données (SQL & NoSQL)
+PostgreSQL, Redis, MongoDB, Elasticsearch (full-text & recherche vectorielle/hybride), Neo4j, conclusion & projet Netflix Viewer.
+
+[Ouvrir le module](fr-databases/index.qmd){.btn .btn-primary .btn-sm} [📄 Polycopié PDF](fr-databases/polycopie-bases-de-donnees.pdf){.btn .btn-outline-primary .btn-sm} [📋 Déroulé CCI](../formations/CCI/2/databases.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::::
+
+---
+
+## Développement Web & PHP
+
+:::: {.module-cards}
+
+::: {.module-card .accent-web}
+::: {.module-meta}
+PHP 8 · COMPOSER · DOCTRINE 3 · TWIG 3 · SYMFONY 7
+:::
+### 🐘 Symfony & PHP moderne
+De la mise à niveau PHP 8 jusqu'à la maîtrise de l'architecture Symfony complète, accompagné de 3 séries de TPs progressifs et d'un projet d'évaluation.
+
+[Ouvrir le module](fr-symfony/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.module-card .accent-web}
+::: {.module-meta}
+EXERCICES BONUS · DESIGN PATTERNS
+:::
+### 🧩 POO — Exercices complémentaires
+Exercices avancés (pattern Observer, conception orientée objet) mis de côté pour les étudiants les plus rapides.
+
+[Voir les exercices](fr-poo/index.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::::
+
+---
+
+## Systèmes, DevOps & Outils
+
+:::: {.module-cards}
+
+::: {.module-card .accent-ops}
+::: {.module-meta}
+CONTENEURISATION · ORCHESTRATION
+:::
+### 🐳 Docker & Docker Compose
+Concepts des conteneurs, installation, création d'images Docker, manipulation et orchestration multi-conteneurs.
+
+[Ouvrir le module](fr-docker/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.module-card .accent-ops}
+::: {.module-meta}
+LINUX · MONITORING · PRODUCTION
+:::
+### 🐧 GNU/Linux & Systèmes
+Fondamentaux Linux (commandes, dossiers, droits) et GNU/Linux avancé (monitoring Grafana/ELK, tests de charge, UFW, Cron, maintenance serveur).
+
+[Ouvrir le module](fr-linux/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.module-card .accent-ops}
+::: {.module-meta}
+VERSIONNING · COLLABORATION
+:::
+### 🌿 Git & GitHub
+Principes de la gestion de versions distribuée, cycle de vie des commits, branches, GitHub et TP pratique.
+
+[Ouvrir le module](fr-git/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.module-card .accent-ops}
+::: {.module-meta}
+MATÉRIEL · SYSTÈMES D'EXPLOITATION
+:::
+### 🖥️ Architecture matérielle & OS
+De l'histoire des calculateurs aux architectures modernes, systèmes d'exploitation, ligne de commande et systèmes de fichiers.
+
+[Ouvrir le module](fr-architecture/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::::
+
+---
+
+## Guides techniques
+
+:::: {.module-cards}
+
+::: {.module-card .accent-guides}
+::: {.module-meta}
+DÉMARRAGE & ENVIRONNEMENT
+:::
+### 🛠️ Guides pratiques
+- [👋 Welcome & pré-requis](../guide/welcome_fr.qmd)
+- [🐘 Installer PHP 8.5 & extensions](../guide/install_php_fr.qmd)
+- [🟢 Installer Node.js (NVM)](../guide/install_node_fr.qmd)
+- [🔑 SSH, c'est quoi ?](../guide/ssh_fr.qmd)
+- [🔀 Monter un reverse-proxy Traefik v3](../guide/traefik_fr.qmd)
+:::
+
+::::
+
+---
+
+## Archives (v1 & v2)
+
+Anciens modules et sujets conservés en libre accès pour référence :
+
+:::: {.module-cards}
+
+::: {.module-card .accent-archive}
+::: {.module-meta}
+ARCHIVE V1 · 2020–2021
+:::
+### 📦 PHP Initiation (B1)
+9 chapitres d'initiation à PHP (types, variables, opérateurs, structures de contrôle, fonctions) et 3 TPs.
+
+[Consulter l'archive](archives/php-b1/index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::: {.module-card .accent-archive}
+::: {.module-meta}
+ARCHIVE V1 · 2021–2022
+:::
+### 📦 InfluxDB (Time-Series)
+Cours complet sur les bases de séries temporelles (TSDB) et TP pratique sur jeu de données temporel.
+
+[Consulter l'archive](archives/influxdb/index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::: {.module-card .accent-archive}
+::: {.module-meta}
+ARCHIVE V2 · ANCIEN SUJET BDD
+:::
+### 📦 Mini-projet Titanic
+Ancien sujet d'évaluation du module Bases de données (avant le sujet Netflix Viewer).
+
+[Consulter l'archive](archives/eval-titanic/index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::::

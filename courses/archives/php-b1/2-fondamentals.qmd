@@ -1,0 +1,63 @@
+---
+title: "2 — Fondamentaux"
+subtitle: "Scripts PHP, balises d'ouverture et commentaires"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](2-fondamentals.pdf){.btn .btn-primary .btn-sm}
+:::
+
+## Scripts et fichiers PHP
+
+PHP est un langage **interprété** (comme JavaScript ou Python) : lors de l'exécution, le code source est lu et exécuté directement par l'interpréteur PHP.
+
+Pour exécuter un fichier `.php` en ligne de commande :
+
+```bash
+php monScript.php
+```
+
+La balise PHP s'écrit ainsi :
+
+```php
+<?php
+
+// Tout votre code PHP ici.
+```
+
+::: {.callout-tip title="Bonne pratique"}
+La balise fermante `?>` n'est **pas obligatoire** — et même déconseillée — dans les fichiers qui ne contiennent que du code PHP, afin d'éviter d'envoyer accidentellement des espaces blancs après la fermeture.
+:::
+
+Tout ce qui se trouve en dehors des balises PHP est affiché tel quel :
+
+```php
+Bonjour <?php echo "le monde"; ?> magique
+```
+
+Affichera :
+
+```text
+Bonjour le monde magique
+```
+
+Chaque instruction PHP se termine par un point-virgule `;`.
+
+## Commentaires
+
+Il existe 3 syntaxes de commentaires en PHP :
+
+```php
+<?php
+# Commentaire style shell (rarement utilisé)
+
+// Commentaire sur une seule ligne
+
+/*
+Commentaire sur
+plusieurs lignes
+*/
+```

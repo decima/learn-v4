@@ -1,0 +1,12 @@
+---
+title: "[FR] POO — Exercices bonus"
+subtitle: "Exercices bonus — Pour aller plus loin (POO & Design Patterns)"
+format:
+  html: default
+---
+
+::: {.callout-note title="Exercices bonus — Pour aller plus loin"}
+Ce module regroupe des **exercices bonus de Programmation Orientée Objet (POO) et de Design Patterns**, destinés aux étudiants les plus rapides qui souhaitent approfondir leurs compétences en architecture logicielle.
+:::
+
+- [Design patterns — Local newsletter (Pattern Observer)](observer.qmd)

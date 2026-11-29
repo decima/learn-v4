@@ -1,0 +1,22 @@
+---
+title: "Archive — InfluxDB (TSDB)"
+subtitle: "Bases de données de séries temporelles (Gobelins B2, 2021-2022)"
+toc: false
+format: html
+---
+
+::: {.callout-note title="Contenu archivé"}
+Ce module est issu du cours **Bases de données (Gobelins B2, 2021-2022)**. Il présente **InfluxDB**, une base de données orientée séries temporelles (*Time Series Database*, TSDB).
+:::
+
+## Cours & Travaux Pratiques
+
+| Document | Web | PDF (Typst) |
+|---|---|---|
+| Cours — Introduction à InfluxDB (TSDB) | [Lire](cours-influxdb.qmd) | [📄 PDF](cours-influxdb.pdf) |
+| TP — Manipulation de séries temporelles avec InfluxDB | [Ouvrir](tp-influxdb.qmd) | [📄 PDF](tp-influxdb.pdf) |
+
+## Ressources
+
+- Jeu de données : [avocado-2020.csv](avocado-2020.csv)
+- [Documentation officielle InfluxDB](https://docs.influxdata.com/influxdb/v2/reference/key-concepts/data-elements/)

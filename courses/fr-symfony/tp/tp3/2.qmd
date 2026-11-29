@@ -1,0 +1,59 @@
+---
+title: "2 - Doctrine"
+format:
+  html: default
+---
+Pour ce projet, on va avoir besoin de définir la structure de la base de données.
+
+Pour cette partie, **on ne va pas créer l’entité User.**
+
+```{mermaid}
+erDiagram
+    User {
+        string email
+        string password
+        date createdAt
+    }
+
+    Link {
+        User user
+        string title
+        text url
+        date createdAt
+    }
+
+    Reaction {
+        User user
+        Link link
+        date createdAt
+        string type "between LIKE, DISLIKE"
+    }
+
+    User ||--o{ Reaction : "reaction"
+    Link ||--o{ Reaction : "reaction"
+    User ||--o{ Link : "Posted"
+```
+
+### Ressources
+
+- [Doctrine and Symfony](https://symfony.com/doc/current/doctrine.html)
+
+### Connexion à la base
+
+Modifier le connecteur à la base pour qu'il utilise **SQLite**
+
+::: {.callout-note}
+Expliquer ce qu'est le fichier **.env**
+:::
+
+::: {.callout-note}
+Expliquer pourquoi il faut changer le connecteur à la base de données
+:::
+
+### Créer les entités
+
+En utilisant la commande `make:entity`, on va créer les entités **Link** et **Reaction** qui n’auront pas de gestion des utilisateurs pour le moment :
+
+::: {.callout-note}
+Commencer à réfléchir aux relations à définir entre les entités (Many To One/Many To Many/...) ?
+:::

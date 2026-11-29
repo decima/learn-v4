@@ -1,0 +1,54 @@
+---
+title: "7 — Les fonctions"
+subtitle: "Déclaration, valeur de retour, portée et typage des arguments en PHP 8"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](7-fonctions.pdf){.btn .btn-primary .btn-sm}
+:::
+
+## Déclaration d'une fonction
+
+```php
+<?php
+function foo($arg1, $arg2)
+{
+    echo "Exemple de fonction.\n";
+    return $arg1 + $arg2;
+}
+```
+
+Les fonctions n'ont pas besoin d'être déclarées avant leur appel dans un fichier PHP, **sauf** lorsqu'elles sont définies de manière conditionnelle :
+
+```php
+<?php
+foo(); // Valide : foo est déclarée plus bas dans le même fichier
+
+function foo(): void
+{
+    echo "foo";
+}
+```
+
+Si `return` est omis, la fonction retourne automatiquement `null`.
+
+## Typage des paramètres et du retour
+
+Depuis PHP 7, il est fortement recommandé de typer les paramètres et la valeur de retour. Depuis **PHP 8**, les **types d'union** (`|`) sont également supportés :
+
+```php
+<?php
+function isTheUserAnAdult(int $age): bool
+{
+    return $age >= 18;
+}
+
+// Type d'union (PHP 8+)
+function isTheUserAnAdultPrecise(int|float $age): bool
+{
+    return $age >= 18.0;
+}
+```

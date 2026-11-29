@@ -1,0 +1,59 @@
+---
+title: "1 - Getting started"
+format:
+  html: default
+---
+## Installation du Framework
+
+Pour installer le Framework, il faut d'abord installer Symfony CLI.
+
+Cette invite de commande, [disponible ici](https://symfony.com/download), permet de :
+
+- Créer de nouveaux projets Symfony
+- ...
+
+::: {.callout-note}
+Quelles sont les fonctionnalités principales du Symfony CLI ?
+:::
+
+Créez un projet symfony avec la commande suivante :
+
+```
+ symfony new --webapp symfony_tp
+```
+
+Cela va créer un dossier `symfony_tp` qui contiendra votre projet Symfony. Ce projet est également un environnement GIT prêt à l'emploi.
+
+À partir de maintenant, vous commit directement **dans le projet**.
+
+Créez un projet vide sur Github, et suivez l'instruction "…or push an existing repository from the command line" :
+
+![Configuration Git sur GitHub](../../images/tp3/git.png)
+
+## Console
+
+Pour exécuter des commandes Symfony, vous avez l'utilitaire console qui se trouve dans le dossier bin. Pour l'exécuter, lancer simplement la commande
+
+```
+bin/console
+```
+
+Depuis l'ajout du symfony CLI, vous pouvez lancer vos commandes en tapant :
+
+```
+symfony console
+```
+
+Et vous aurez la liste des commandes possibles.
+
+## Server Web
+
+Lancez le serveur avec la commande suivante :
+
+```
+symfony serve
+```
+
+Si vous allez sur l'URL fournie par la commande, vous pourrez voir :
+
+![Page d'accueil Symfony](../../images/tp3/img.png)

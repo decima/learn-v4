@@ -1,0 +1,24 @@
+# Quarto build outputs
+_site/
+.quarto/
+*_cache/
+*_files/
+*.typ
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local secrets & infra env
+tp-infra/.env
+.env
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+/.quarto/
+**/*.quarto_ipynb

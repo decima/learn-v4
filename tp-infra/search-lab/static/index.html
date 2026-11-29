@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="tech" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Lab — Elasticsearch &amp; Embeddings</title>
+  <link rel="stylesheet" href="https://ds.d3c.re/api/themes/tech.css">
+  <script src="https://ds.d3c.re/api/themes/tech.js" defer></script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-brand">
+      <span class="ax-badge ax-badge--primary">ES 8.17 + VECTOR</span>
+      <h1>SEARCH LAB</h1>
+      <span id="status-pill" class="ax-badge">CONNEXION...</span>
+    </div>
+    <div class="lab-actions">
+      <a class="ax-btn ax-btn--outline" href="https://kibana-learn.d3c.re/app/dev_tools#/console" target="_blank" rel="noopener">
+        Kibana Console
+      </a>
+      <button type="button" class="ax-btn ax-btn--secondary" onclick="window.d3ci && window.d3ci.themeManager.toggleMode()">
+        Clair / Sombre
+      </button>
+    </div>
+  </header>
+
+  <section class="preset-bar">
+    <span class="preset-label">PRESETS :</span>
+    <div id="preset-buttons" class="preset-list"></div>
+  </section>
+
+  <main class="lab-grid">
+    <!-- COLONNE GAUCHE : CONFIG + VARIABLES + ÉDITEUR -->
+    <section class="lab-col">
+      <div class="ax-card">
+        <div class="ax-card-header">
+          <div class="ax-card-title">Requête &amp; Templating</div>
+          <div class="endpoint-controls">
+            <select id="method-select" class="lab-input lab-input--sm" aria-label="Méthode HTTP">
+              <option value="POST" selected>POST</option>
+              <option value="GET">GET</option>
+            </select>
+            <select id="index-select" class="lab-input" aria-label="Index Elasticsearch"></select>
+            <select id="endpoint-select" class="lab-input lab-input--sm" aria-label="Endpoint">
+              <option value="_search" selected>/_search</option>
+              <option value="_count">/_count</option>
+              <option value="_mapping">/_mapping</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ax-card-body">
+          <!-- VARIABLES DYNAMIQUES -->
+          <div class="vars-header">
+            <span class="section-label">Variables détectées (<code>{{var}}</code>, <code>{{var|embed}}</code>, <code>{{var|int}}</code>, <code>{{var|float}}</code>)</span>
+            <button type="button" id="add-var-btn" class="ax-btn ax-btn--outline lab-btn--xs">+ Variable</button>
+          </div>
+          <div id="variables-container" class="vars-grid"></div>
+
+          <!-- ÉDITEUR -->
+          <div class="editor-header">
+            <span class="section-label">Template JSON Elasticsearch</span>
+            <span class="shortcut-hint">Ctrl + Enter pour exécuter</span>
+          </div>
+          <textarea id="query-editor" class="code-editor" spellcheck="false"></textarea>
+
+          <div class="editor-footer">
+            <button type="button" id="run-btn" class="ax-btn ax-btn--primary">Exécuter</button>
+            <button type="button" id="dry-run-btn" class="ax-btn ax-btn--secondary">Compiler seulement</button>
+            <button type="button" id="mapping-btn" class="ax-btn ax-btn--outline">Voir Mapping</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLONNE DROITE : RÉSULTATS -->
+    <section class="lab-col">
+      <div class="ax-card">
+        <div class="ax-card-header">
+          <div class="ax-card-title">Résultats</div>
+          <div id="metrics-bar" class="metrics-bar">
+            <span class="ax-badge">Prêt</span>
+          </div>
+        </div>
+
+        <div class="ax-card-body">
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn is-active" data-tab="formatted">Résultats</button>
+            <button type="button" class="tab-btn" data-tab="raw">JSON Brut ES</button>
+            <button type="button" class="tab-btn" data-tab="compiled">Requête compilée</button>
+            <div class="tabs-spacer"></div>
+            <button type="button" id="copy-kibana-btn" class="ax-btn ax-btn--outline lab-btn--xs">Copier pour Kibana</button>
+          </div>
+
+          <div id="error-box" class="error-box" hidden></div>
+
+          <div id="tab-formatted" class="tab-panel is-active">
+            <p class="empty-state">Choisis un preset ou écris une requête avec <code>{{var}}</code> / <code>{{var|embed}}</code>, puis clique sur <strong>Exécuter</strong>.</p>
+          </div>
+
+          <div id="tab-raw" class="tab-panel">
+            <pre id="raw-output" class="json-viewer">{}</pre>
+          </div>
+
+          <div id="tab-compiled" class="tab-panel">
+            <pre id="compiled-output" class="json-viewer">{}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

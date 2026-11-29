@@ -1,0 +1,63 @@
+---
+title: "1 — Installation et pré-requis"
+subtitle: "Installer PHP 8 sur Linux, macOS ou Windows"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](1-install.pdf){.btn .btn-primary .btn-sm}
+:::
+
+::: {.callout-tip title="Guide à jour"}
+Pour installer la version la plus récente de PHP (PHP 8.5+), consultez le guide dédié : [Installer PHP](../../../guide/install_php_fr.qmd).
+:::
+
+La seule chose requise pour ce cours est de disposer de **PHP 8** en ligne de commande sur votre machine.
+
+## Linux (Ubuntu / Debian) 🐧
+
+Ajoutez le [PPA PHP d'Ondřej Surý](https://deb.sury.org/) puis installez PHP :
+
+```bash
+sudo add-apt-repository ppa:ondrej/php
+sudo apt-get update
+sudo apt-get install php-common php-cli
+```
+
+## macOS 🍏
+
+Avec [Homebrew](https://brew.sh/fr/) :
+
+```bash
+brew install php
+```
+
+## Windows 🪟
+
+### Option 1 — Via Chocolatey 🍫
+
+Installez [Chocolatey](https://chocolatey.org/) puis exécutez dans un terminal administrateur :
+
+```powershell
+choco install php
+```
+
+### Option 2 — PHP seul (archive officielle)
+
+1. Téléchargez l'archive ZIP PHP x64 sur [windows.php.net](https://windows.php.net/download/).
+2. Décompressez-la dans `C:\php` (contenant `php.exe`).
+3. Ajoutez `C:\php` à votre variable d'environnement système `PATH`.
+
+### Option 3 — Suite clé en main (XAMPP)
+
+[XAMPP](https://www.apachefriends.org/fr/download.html) fournit Apache, MariaDB et PHP ensemble (utile notamment pour le TP 3).
+
+## Vérification
+
+Ouvrez un terminal et vérifiez :
+
+```bash
+php -v
+```

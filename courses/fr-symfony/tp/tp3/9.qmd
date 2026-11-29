@@ -1,0 +1,19 @@
+---
+title: "9 - Api Platform"
+format:
+  html: default
+---
+## Ressources
+
+- [Getting Started with API Platform](https://api-platform.com/docs/core/getting-started/)
+
+## API Platform
+
+L'objectif de cette partie est de présenter API Platform, un outil populaire qui ajoute des fonctionnalités dans
+symfony.
+
+::: {.callout-note}
+Qu'est ce que API Platform ?
+:::
+
+Ajoutez API platform au projet et modifiez toutes les entités en conséquence.

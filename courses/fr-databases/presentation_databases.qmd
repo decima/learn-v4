@@ -1,0 +1,67 @@
+---
+title: "Bases de données - 2026-2027"
+subtitle: "Présentation du module Bases de données."
+image: "images/presentation_cover.jpg"
+format:
+  html: default
+  typst: default
+  revealjs:
+    output-ext: slides.html
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](presentation_databases.pdf){.btn .btn-primary .btn-sm} [🖥️ Ouvrir en mode Slides (Reveal.js)](presentation_databases.slides.html){.btn .btn-outline-primary .btn-sm target="_blank"}
+:::
+
+::::: {.columns}
+:::: {.column width="25%"}
+![](../../assets/avatar.png)
+::::
+
+:::: {.column width="75%"}
+Je me présente je m'appelle Henri, Backend Engineer chez **Lumapps**, solution d'intranet pour les entreprises.
+
+Historiquement :
+
+- Depuis 2024 chez **Lumapps** dans l’équipe **Search** et **SRE**
+- 2 ans chez **Lepermislibre,** auto-école en ligne.
+- 6 ans chez **Aboutgoods Company**, entreprise spécialisée dans la collecte et traitement de la donnée de consommation
+- **Formateur** depuis 2016
+- Diplômé d’un Master E-services à Lille en 2015
+::::
+
+:::::
+
+---
+
+## Quelques questions
+
+::: {.incremental}
+- **Pour vous, qu’est-ce qui va être étudié ici ?**
+- **Quels types de bases de données connaissez-vous / utilisez-vous ?**
+- **Pourquoi apprend-on ça aujourd’hui ?**
+:::
+
+---
+
+::: {.centered}
+Mais avant tout :
+
+![](../../assets/qr/qr_ad907e863968a4f6.png){width="220px" fig-align="center"}
+
+# henri.run/r/trQ
+:::
+
+---
+
+## Déroulé du cours
+
+::: {.incremental}
+- Présentation du cours (là, maintenant)
+- Bases de données relationnelles (PostgreSQL)
+- Bases de données en mémoire (Redis)
+- Bases de données NoSQL orientées document (MongoDB)
+- Moteur de recherche full-text & vectoriel (Elasticsearch)
+- Bases de données orientées graphes (Neo4j)
+- Conclusion & Projet final
+:::

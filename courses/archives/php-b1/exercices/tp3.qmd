@@ -1,0 +1,84 @@
+---
+title: "TP 3 — Mon portfolio dynamique en PHP"
+subtitle: "Templating avec `require_once` / `include`, données séparées et rendu dynamique"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](tp3.pdf){.btn .btn-primary .btn-sm}
+:::
+
+## Mise en place du projet
+
+Forkez et clonez le projet de départ `henri-corp/fake-portfolio` (site statique de *Marie-Louise Bourreau*), puis servez-le localement avec le serveur PHP intégré (`php -S localhost:8000`) ou XAMPP.
+
+Aperçu des pages de départ :
+
+::::: {.columns}
+:::: {.column width="50%"}
+![](../images/img_2.png){width="95%"}
+::::
+:::: {.column width="50%"}
+![](../images/img_3.png){width="95%"}
+::::
+:::::
+
+L'objectif est de dynamiser ce site statique grâce à PHP.
+
+## Étape 1 — Mutualiser l'en-tête et le pied de page
+
+Le menu et le pied de page sont dupliqués dans les trois pages (`index`, `realisations`, `contact`).
+
+1. Renommez les pages en `.php`.
+2. Extrayez l'en-tête HTML + menu dans `header.php` et le pied de page dans `footer.php`.
+3. Incluez-les dans les trois pages grâce à `require_once`.
+4. Mettez à jour les liens du menu en un seul endroit (`header.php`) et vérifiez dans le code source généré qu'il n'y a qu'une seule balise `<html>`.
+
+## Étape 2 — Arrière-plan dynamique
+
+Utilisez `rand()` dans `header.php` pour afficher un arrière-plan aléatoire à chaque chargement de page.
+
+## Étape 3 — Données dynamiques (`data.php`)
+
+Créez un fichier `data.php` contenant un tableau `$realisations` :
+
+```php
+<?php
+$realisations = [
+    [
+        "title" => "Linux",
+        "description" => "Linux is a family of open-source Unix-like operating systems based on the Linux kernel.",
+        "image" => "https://example.com/linux.jpg",
+        "link" => "https://github.com/torvalds/linux",
+    ],
+    [
+        "title" => "PHP",
+        "description" => "PHP is a popular general-purpose scripting language especially suited to web development.",
+        "image" => "https://example.com/php.jpg",
+        "link" => "https://www.php.net/",
+    ],
+    [
+        "title" => "Laravel",
+        "description" => "Laravel is a web application framework with expressive, elegant syntax.",
+        "image" => "https://example.com/laravel.jpg",
+        "link" => "https://github.com/laravel/laravel",
+    ],
+];
+```
+
+Extrayez le gabarit d'une carte dans un fichier dédié (ex. `card.php`) et utilisez une boucle `foreach` + `include` dans `realisations.php` pour afficher toutes les cartes automatiquement. Testez en ajoutant un 4ᵉ projet (ex. **Git**).
+
+## Étape 4 — Année dynamique dans le pied de page
+
+Utilisez la fonction `date('Y')` dans `footer.php` pour afficher automatiquement l'année courante.
+
+## Étape 5 — Carte de profil centralisée
+
+Ajoutez dans `data.php` un tableau `$user` (`name`, `job`, `url`) et utilisez-le partout (page d'accueil, pied de page, etc.) afin qu'une seule modification dans `data.php` mette à jour tout le site.
+
+## Étapes 6 & 7 — Aller au bout & personnalisation
+
+1. Extrayez de la même manière les formations et centres d'intérêt dans `data.php`.
+2. **Bonus** : remplacez toutes les données fictives par vos propres informations en ne modifiant **que** `data.php`.

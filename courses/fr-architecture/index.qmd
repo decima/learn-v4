@@ -1,0 +1,25 @@
+---
+title: "Architecture matérielle & Systèmes"
+subtitle: "Histoire de l'informatique, composants matériels, systèmes d'exploitation et ligne de commande (Gobelins B1)"
+toc: false
+format: html
+---
+
+Ce module présente les fondamentaux de l'architecture des ordinateurs — de l'abaque et de l'architecture de Von Neumann jusqu'aux processeurs modernes — ainsi que le rôle des systèmes d'exploitation et l'utilisation de la ligne de commande GNU/Linux.
+
+## Cours
+
+| # | Chapitre | Web | PDF (Typst) |
+|---|---|---|---|
+| 1 | Architecture matérielle & histoire de l'informatique | [Lire](1-materiel.qmd) | [📄 PDF](1-materiel.pdf) |
+| 2 | Les systèmes d'exploitation (OS) | [Lire](2-os.qmd) | [📄 PDF](2-os.pdf) |
+| 3 | Commandes système & permissions | [Lire](3-commandes.qmd) | [📄 PDF](3-commandes.pdf) |
+| 4 | Arborescence, répertoires et chemins | [Lire](4-dossiers.qmd) | [📄 PDF](4-dossiers.pdf) |
+
+## Travaux Pratiques & Évaluation
+
+| Sujet | Web | PDF (Typst) |
+|---|---|---|
+| TP 1 — Prise en main Ubuntu, SSH et commandes de base | [Ouvrir](exercices/1-tp-architecture.qmd) | [📄 PDF](exercices/1-tp-architecture.pdf) |
+| TP 2 — Hackerman (challenge ligne de commande) | [Ouvrir](exercices/2-tp-architecture.qmd) | [📄 PDF](exercices/2-tp-architecture.pdf) |
+| Évaluation du module | [Ouvrir](evaluation.qmd) | [📄 PDF](evaluation.pdf) |

@@ -1,0 +1,283 @@
+---
+title: "201 — Structures de données"
+subtitle: "Déroulé pédagogique Qualiopi — École by CCI — Année 2 (14h00 (2 jours × 7h00))"
+format:
+  html:
+    toc: false
+  typst:
+    papersize: a4
+    toc: false
+    number-sections: false
+    section-numbering: ""
+    include-in-header: ../../../_typst/syllabus-landscape.typ
+    title-block-style: none
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger le déroulé Qualiopi (PDF A4 Paysage)](data-structures.pdf){.btn .btn-primary .btn-sm} [🧱 Accéder au module de cours](../../../courses/fr-data-struct/index.qmd){.btn .btn-outline-secondary .btn-sm} [📋 Tous les déroulés](../../index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::: {.content-visible when-format="html"}
+
+```{=html}
+<div class="qualiopi-box">
+<div class="row g-3">
+  <div class="col-md-3"><strong>Formateur</strong><br>Henri LARGET</div>
+  <div class="col-md-3"><strong>Formation</strong><br>École by CCI — Année 2 (2026–2027)</div>
+  <div class="col-md-3"><strong>Volume horaire</strong><br>14h00 (2 jours × 7h00)</div>
+  <div class="col-md-3"><strong>Évaluation</strong><br>Projet en équipe — Aventure textuelle CLI (100%)</div>
+</div>
+<hr class="my-2">
+<div class="row g-3 small">
+  <div class="col-md-6">
+    <strong>Public visé :</strong> Étudiants en 2e année de développement informatique (Bac+2 / Titre pro Développeur).<br>
+    <strong>Prérequis :</strong> Notions de base en algorithmique et pratique d&#x27;au moins un langage impératif (JS, PHP, Python ou Go).<br>
+    <strong>Accessibilité :</strong> Supports accessibles en ligne (HTML, mode clair/sombre) et téléchargeables en PDF éditorial ; aménagements possibles sur demande.
+  </div>
+  <div class="col-md-6">
+    <strong>Méthodes pédagogiques :</strong> Alternance d&#x27;apports théoriques courts (présentation interactive), de travaux pratiques guidés (Go / PHP / JS) et de corrections collectives.<br>
+    <strong>Modalités d'évaluation &amp; suivi :</strong> Questionnaire de positionnement à l&#x27;entrée, suivi formatif sur 3 TPs, évaluation sommative par projet en équipe (barème /20), questionnaire de satisfaction à la sortie.
+  </div>
+</div>
+<div class="mt-2 small">
+  <strong>Objectifs pédagogiques opérationnels (Qualiopi) :</strong>
+  <ul class="mb-0 mt-1">
+  <li>Modéliser des données métier en choisissant des types primitifs et composites adaptés.</li>
+  <li>Sélectionner, valider et convertir des formats d&#x27;échange et de présentation (JSON, XML, CSV, YAML, TOML, Markdown, SVG).</li>
+  <li>Implémenter et manipuler des structures de données linéaires et non linéaires (piles, files, listes chaînées, tables de hachage, arbres, graphes) en évaluant leur complexité (Big O).</li>
+  </ul>
+</div>
+</div>
+
+<h3>Déroulé détaillé des séances</h3>
+
+<table class="table table-bordered table-sm align-middle">
+  <thead class="table-light">
+    <tr>
+      <th class="text-center">Jour</th>
+      <th>Objectifs de la journée</th>
+      <th>Séquence &amp; contenu</th>
+      <th class="text-center">Durée</th>
+      <th>Support / Ressource</th>
+      <th class="text-center">Méthode</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="8" class="text-center fw-bold align-middle">Jour 1<br><small class="text-muted">7h00</small></td>
+      <td rowspan="8" class="align-middle"><strong>Types &amp; Formats de données</strong><ul class='mb-0 ps-3 small'><li>Modélisation (primitifs, tableaux, structs)</li><li>Encodage (ASCII, UTF-8) &amp; images (bitmap, SVG)</li><li>Formats d&#x27;échange (CSV, JSON, XML, YAML, TOML)</li></ul></td>
+      <td>Accueil, présentation du module et attentes</td>
+      <td class="text-center text-nowrap font-monospace small">00:15</td>
+      <td><a href="../../../courses/fr-data-struct/presentation_datastruct.html">Présentation du module</a></td>
+      <td class="text-center"><span class="badge bg-primary">Présentation</span></td>
+    </tr>
+    <tr>
+      <td>Questionnaire de positionnement d&#x27;entrée</td>
+      <td class="text-center text-nowrap font-monospace small">00:15</td>
+      <td><a href="https://henri.run/r/0h5" target="_blank" rel="noopener">henri.run/r/0h5</a></td>
+      <td class="text-center"><span class="badge bg-info text-dark">Questionnaire</span></td>
+    </tr>
+    <tr>
+      <td>Cours : Types de données (primitifs, composites, mémoire)</td>
+      <td class="text-center text-nowrap font-monospace small">00:45</td>
+      <td><a href="../../../courses/fr-data-struct/1_data_types.html">Cours — Types de données</a></td>
+      <td class="text-center"><span class="badge bg-primary">Présentation</span></td>
+    </tr>
+    <tr>
+      <td>TP1 : Modélisation et choix de types</td>
+      <td class="text-center text-nowrap font-monospace small">01:45</td>
+      <td><a href="../../../courses/fr-data-struct/exercices/1_tp_data_types.html">TP1 — Types de données</a></td>
+      <td class="text-center"><span class="badge bg-success">Travaux Pratiques</span></td>
+    </tr>
+    <tr>
+      <td>Mise en commun &amp; correction TP1</td>
+      <td class="text-center text-nowrap font-monospace small">00:30</td>
+      <td>—</td>
+      <td class="text-center"><span class="badge bg-secondary">Échange</span></td>
+    </tr>
+    <tr>
+      <td>Cours : Formats d&#x27;échange, encodage &amp; présentation</td>
+      <td class="text-center text-nowrap font-monospace small">00:45</td>
+      <td><a href="../../../courses/fr-data-struct/2_formats.html">Cours — Formats de données</a></td>
+      <td class="text-center"><span class="badge bg-primary">Présentation</span></td>
+    </tr>
+    <tr>
+      <td>TP2 : Manipulation SVG, JSON, XML, CSV &amp; Markdown</td>
+      <td class="text-center text-nowrap font-monospace small">02:15</td>
+      <td><a href="../../../courses/fr-data-struct/exercices/2_tp_formats.html">TP2 — Formats de données</a></td>
+      <td class="text-center"><span class="badge bg-success">Travaux Pratiques</span></td>
+    </tr>
+    <tr>
+      <td>Mise en commun &amp; correction TP2</td>
+      <td class="text-center text-nowrap font-monospace small">00:30</td>
+      <td>—</td>
+      <td class="text-center"><span class="badge bg-secondary">Échange</span></td>
+    </tr>
+    <tr>
+      <td rowspan="7" class="text-center fw-bold align-middle">Jour 2<br><small class="text-muted">7h00</small></td>
+      <td rowspan="7" class="align-middle"><strong>Structures complexes, Big O &amp; Projet</strong><ul class='mb-0 ps-3 small'><li>Complexité algorithmique (Big O)</li><li>Piles (LIFO), Files (FIFO), Listes chaînées, HashMap</li><li>Arbres, Arbres binaires &amp; Graphes</li></ul></td>
+      <td>Retour sur le Jour 1 &amp; questions</td>
+      <td class="text-center text-nowrap font-monospace small">00:15</td>
+      <td>—</td>
+      <td class="text-center"><span class="badge bg-secondary">Échange</span></td>
+    </tr>
+    <tr>
+      <td>Cours : Listes, piles, files, HashMap, arbres, graphes &amp; Big O</td>
+      <td class="text-center text-nowrap font-monospace small">01:00</td>
+      <td><a href="../../../courses/fr-data-struct/3_list_trees_graphs.html">Cours — Listes, arbres et graphes</a></td>
+      <td class="text-center"><span class="badge bg-primary">Présentation</span></td>
+    </tr>
+    <tr>
+      <td>TP3 : Piles, files, arbres &amp; parcours de graphes (Partie 1)</td>
+      <td class="text-center text-nowrap font-monospace small">02:15</td>
+      <td><a href="../../../courses/fr-data-struct/exercices/3_tp_list_trees_graphs.html">TP3 — Listes, arbres et graphes</a></td>
+      <td class="text-center"><span class="badge bg-success">Travaux Pratiques</span></td>
+    </tr>
+    <tr>
+      <td>TP3 (Partie 2) &amp; correction collective</td>
+      <td class="text-center text-nowrap font-monospace small">01:45</td>
+      <td><a href="../../../courses/fr-data-struct/exercices/3_tp_list_trees_graphs.html">TP3 — Listes, arbres et graphes</a></td>
+      <td class="text-center"><span class="badge bg-success">Travaux Pratiques</span></td>
+    </tr>
+    <tr>
+      <td>Présentation &amp; cadrage de l&#x27;évaluation</td>
+      <td class="text-center text-nowrap font-monospace small">00:30</td>
+      <td><a href="../../../courses/fr-data-struct/exercices/eval_fr_data_struct.html">Évaluation — Aventure textuelle</a></td>
+      <td class="text-center"><span class="badge bg-warning text-dark">Évaluation</span></td>
+    </tr>
+    <tr>
+      <td>Démarrage accompagné du projet en équipe</td>
+      <td class="text-center text-nowrap font-monospace small">00:45</td>
+      <td><a href="../../../courses/fr-data-struct/exercices/eval_fr_data_struct.html">Évaluation — Aventure textuelle</a></td>
+      <td class="text-center"><span class="badge bg-success">Travaux Pratiques</span></td>
+    </tr>
+    <tr>
+      <td>Questionnaire de sortie &amp; rétrospective du module</td>
+      <td class="text-center text-nowrap font-monospace small">00:30</td>
+      <td><a href="https://henri.run/r/FZU" target="_blank" rel="noopener">henri.run/r/FZU</a></td>
+      <td class="text-center"><span class="badge bg-info text-dark">Questionnaire</span></td>
+    </tr>
+  </tbody>
+</table>
+```
+
+::::
+
+
+```{=typst}
+#block(
+  width: 100%,
+  fill: rgb("#eef2ff"),
+  stroke: 0.75pt + rgb("#c7d2fe"),
+  radius: 5pt,
+  inset: (x: 10pt, y: 6pt),
+)[
+  #grid(
+    columns: (1fr, 1.1fr, 1.4fr, 1fr),
+    column-gutter: 8pt,
+    [#text(size: 7pt, fill: rgb("#475569"))[Formateur] \ *Henri LARGET*],
+    [#text(size: 7pt, fill: rgb("#475569"))[Volume horaire] \ *14h00 (2 jours × 7h00)*],
+    [#text(size: 7pt, fill: rgb("#475569"))[Évaluation] \ *Projet en équipe — Aventure textuelle CLI (100%)*],
+    [#text(size: 7pt, fill: rgb("#475569"))[Ressources en ligne] \ #link("https://v4.h91.co")[#text(weight: "bold", fill: rgb("#4338ca"))[v4.h91.co]]],
+  )
+  #v(2pt)
+  #line(length: 100%, stroke: 0.4pt + rgb("#c7d2fe"))
+  #v(2pt)
+  #text(size: 6.9pt)[
+    *Public & Prérequis :* Étudiants en 2e année de développement informatique (Bac+2 / Titre pro Développeur). Notions de base en algorithmique et pratique d'au moins un langage impératif (JS, PHP, Python ou Go). \
+    *Objectifs opérationnels :* Modéliser des données métier en choisissant des types primitifs et composites adaptés. · Sélectionner, valider et convertir des formats d'échange et de présentation (JSON, XML, CSV, YAML, TOML, Markdown, SVG). · Implémenter et manipuler des structures de données linéaires et non linéaires (piles, files, listes chaînées, tables de hachage, arbres, graphes) en évaluant leur complexité (Big O). \
+    *Méthodes & Suivi Qualiopi :* Alternance d'apports théoriques courts (présentation interactive), de travaux pratiques guidés (Go / PHP / JS) et de corrections collectives. Questionnaire de positionnement à l'entrée, suivi formatif sur 3 TPs, évaluation sommative par projet en équipe (barème /20), questionnaire de satisfaction à la sortie.
+  ]
+]
+
+#v(5pt)
+
+#set table(
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  inset: (x: 4.5pt, y: 3.2pt),
+  align: left + horizon,
+)
+#show table: set text(size: 7.5pt, hyphenate: false)
+
+#table(
+  columns: (6.5%, 22.5%, 34%, 6.5%, 18.5%, 12%),
+  fill: (_, y) => if y == 0 { rgb("#312e81") } else if calc.odd(y) { white } else { rgb("#f8fafc") },
+  table.header(
+    align(center)[#text(fill: white, weight: "bold")[Jour]],
+    [#text(fill: white, weight: "bold")[Objectifs de la journée]],
+    [#text(fill: white, weight: "bold")[Séquence & contenu]],
+    align(center)[#text(fill: white, weight: "bold")[Durée]],
+    [#text(fill: white, weight: "bold")[Support / Ressource]],
+    align(center)[#text(fill: white, weight: "bold")[Méthode]],
+  ),
+  table.cell(rowspan: 8, align: center + horizon, fill: rgb("#eef2ff"))[*Jour 1* \ #text(size: 7pt, fill: rgb("#475569"))[7h00]],
+  table.cell(rowspan: 8, align: left + horizon)[*Types & Formats de données* \ #text(size: 7.2pt)[- Modélisation (primitifs, tableaux, structs)
+- Encodage (ASCII, UTF-8) & images (bitmap, SVG)
+- Formats d'échange (CSV, JSON, XML, YAML, TOML)]],
+  [Accueil, présentation du module et attentes],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:15]],
+  [#text(size: 7.3pt)[Présentation du module]],
+  align(center)[#box(fill: rgb("#dbeafe"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#1e40af"))[Présentation])],
+  [Questionnaire de positionnement d'entrée],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:15]],
+  [#text(size: 7.3pt)[henri.run/r/0h5]],
+  align(center)[#box(fill: rgb("#e0f2fe"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#0369a1"))[Questionnaire])],
+  [Cours : Types de données (primitifs, composites, mémoire)],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:45]],
+  [#text(size: 7.3pt)[Cours — Types de données]],
+  align(center)[#box(fill: rgb("#dbeafe"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#1e40af"))[Présentation])],
+  [TP1 : Modélisation et choix de types],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[01:45]],
+  [#text(size: 7.3pt)[TP1 — Types de données]],
+  align(center)[#box(fill: rgb("#dcfce7"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#166534"))[Travaux Pratiques])],
+  [Mise en commun & correction TP1],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:30]],
+  [#text(size: 7.3pt)[—]],
+  align(center)[#box(fill: rgb("#f1f5f9"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#334155"))[Échange])],
+  [Cours : Formats d'échange, encodage & présentation],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:45]],
+  [#text(size: 7.3pt)[Cours — Formats de données]],
+  align(center)[#box(fill: rgb("#dbeafe"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#1e40af"))[Présentation])],
+  [TP2 : Manipulation SVG, JSON, XML, CSV & Markdown],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[02:15]],
+  [#text(size: 7.3pt)[TP2 — Formats de données]],
+  align(center)[#box(fill: rgb("#dcfce7"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#166534"))[Travaux Pratiques])],
+  [Mise en commun & correction TP2],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:30]],
+  [#text(size: 7.3pt)[—]],
+  align(center)[#box(fill: rgb("#f1f5f9"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#334155"))[Échange])],
+  table.cell(rowspan: 7, align: center + horizon, fill: rgb("#eef2ff"))[*Jour 2* \ #text(size: 7pt, fill: rgb("#475569"))[7h00]],
+  table.cell(rowspan: 7, align: left + horizon)[*Structures complexes, Big O & Projet* \ #text(size: 7.2pt)[- Complexité algorithmique (Big O)
+- Piles (LIFO), Files (FIFO), Listes chaînées, HashMap
+- Arbres, Arbres binaires & Graphes]],
+  [Retour sur le Jour 1 & questions],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:15]],
+  [#text(size: 7.3pt)[—]],
+  align(center)[#box(fill: rgb("#f1f5f9"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#334155"))[Échange])],
+  [Cours : Listes, piles, files, HashMap, arbres, graphes & Big O],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[01:00]],
+  [#text(size: 7.3pt)[Cours — Listes, arbres et graphes]],
+  align(center)[#box(fill: rgb("#dbeafe"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#1e40af"))[Présentation])],
+  [TP3 : Piles, files, arbres & parcours de graphes (Partie 1)],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[02:15]],
+  [#text(size: 7.3pt)[TP3 — Listes, arbres et graphes]],
+  align(center)[#box(fill: rgb("#dcfce7"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#166534"))[Travaux Pratiques])],
+  [TP3 (Partie 2) & correction collective],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[01:45]],
+  [#text(size: 7.3pt)[TP3 — Listes, arbres et graphes]],
+  align(center)[#box(fill: rgb("#dcfce7"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#166534"))[Travaux Pratiques])],
+  [Présentation & cadrage de l'évaluation],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:30]],
+  [#text(size: 7.3pt)[Évaluation — Aventure textuelle]],
+  align(center)[#box(fill: rgb("#fef3c7"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#92400e"))[Évaluation])],
+  [Démarrage accompagné du projet en équipe],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:45]],
+  [#text(size: 7.3pt)[Évaluation — Aventure textuelle]],
+  align(center)[#box(fill: rgb("#dcfce7"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#166534"))[Travaux Pratiques])],
+  [Questionnaire de sortie & rétrospective du module],
+  align(center)[#text(font: ("IBM Plex Mono", "DejaVu Sans Mono"), size: 7.2pt)[00:30]],
+  [#text(size: 7.3pt)[henri.run/r/FZU]],
+  align(center)[#box(fill: rgb("#e0f2fe"), inset: (x: 4pt, y: 2pt), radius: 3pt, text(size: 6.8pt, weight: "semibold", fill: rgb("#0369a1"))[Questionnaire])],
+)
+```
+

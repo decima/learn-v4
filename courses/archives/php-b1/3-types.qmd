@@ -1,0 +1,70 @@
+---
+title: "3 — Types et tableaux"
+subtitle: "Types primitifs (scalaires) et tableaux indexés ou associatifs en PHP"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](3-types.pdf){.btn .btn-primary .btn-sm}
+:::
+
+PHP est un langage à typage dynamique : une variable peut changer de type au cours de l'exécution, bien que PHP dispose de types bien définis et d'un système de typage de plus en plus strict dans les signatures de fonctions et de classes.
+
+## Types simples (primitifs)
+
+| Type | Description | Exemples de valeurs |
+|---|---|---|
+| `bool` | Booléen | `true`, `false` |
+| `int` | Entier | `-1203123`, `0`, `22`, `39451829` |
+| `float` | Nombre à virgule flottante | `-7.4423`, `-102.0`, `0.0`, `58.6` |
+| `string` | Chaîne de caractères | `"bonjour"`, `"2.3"`, `'A'`, `'Banana for scale'` |
+| `null` | Absence de valeur | `null` |
+
+## Tableaux (`array`)
+
+Le type `array` permet de stocker aussi bien des listes ordonnées (tableaux indexés) que des dictionnaires clé/valeur (tableaux associatifs), y compris en mélangeant différents types :
+
+```php
+<?php
+// Tableau indexé (syntaxe historique)
+$a = array('I', 'love', 'PHP', 8);
+
+// Tableau associatif (syntaxe historique)
+$b = array(
+    'username' => 'Decima',
+    'identity' => array(
+        'firstname' => 'Henri',
+        'age' => 29,
+    ),
+);
+
+// Tableau indexé (syntaxe courte recommandée)
+$c = ['Henri', 123, -88.81, null];
+
+// Tableau associatif (syntaxe courte recommandée)
+$d = [
+    'firstname' => 'Henri',
+    'friends' => ['Benjamin', 'Nadia'],
+    'drivingLicence' => false,
+    'kids' => [],
+];
+
+// Tableaux vides
+$empty = [];
+```
+
+La syntaxe `[clé => valeur]` est dite **associative**, tandis que `["A", "B", "C"]` est dite **indexée** (clés entières automatiques de `0` à `n - 1`). Ces deux écritures sont strictement équivalentes :
+
+```php
+<?php
+['I', 'Love', 'PHP', 8.0];
+
+[
+    0 => 'I',
+    1 => 'Love',
+    2 => 'PHP',
+    3 => 8.0,
+];
+```

@@ -1,0 +1,101 @@
+---
+title: "Par formation — Déroulés pédagogiques"
+subtitle: "Fiches programmes & déroulés détaillés conformes Qualiopi, prêts à imprimer (PDF A4 Paysage)."
+format:
+  html:
+    toc: true
+---
+
+Retrouvez ici l'ensemble des **déroulés pédagogiques** organisés par école et par formation. Chaque déroulé CCI est généré en **PDF A4 Paysage conforme Qualiopi** (objectifs opérationnels, prérequis, méthodes pédagogiques, modalités d'évaluation et minutage détaillé).
+
+---
+
+## École by CCI
+
+### 2e année — Développement informatique
+
+:::: {.module-cards}
+
+::: {.module-card}
+::: {.module-meta}
+MODULE 201 · 2 JOURS (14H00) · QUALIOPI
+:::
+### 🧱 Structures de données
+Types primitifs & composites, formats d'échange (JSON, XML, CSV, YAML, TOML, SVG, Markdown), structures complexes (piles, files, listes, HashMap, arbres, graphes) et Big O.
+
+[📋 Voir le déroulé](CCI/2/data-structures.qmd){.btn .btn-primary .btn-sm} [📄 PDF A4 Paysage](CCI/2/data-structures.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.module-card}
+::: {.module-meta}
+MODULE 202 · 3 JOURS (21H00) · QUALIOPI
+:::
+### 🗄️ Bases de données (SQL & NoSQL)
+PostgreSQL, Redis, MongoDB, Elasticsearch (full-text & vectoriel), Neo4j, comparatif SGBD et projet applicatif Netflix Viewer.
+
+[📋 Voir le déroulé](CCI/2/databases.qmd){.btn .btn-primary .btn-sm} [📄 PDF A4 Paysage](CCI/2/databases.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+
+::::
+
+### 3e année — Développement Web
+
+:::: {.module-cards}
+
+::: {.module-card .accent-web}
+::: {.module-meta}
+ANNÉE 3 · WEB BACKEND
+:::
+### 🐘 Symfony & PHP moderne
+Mise à niveau PHP 8, Composer, HTTP/HttpFoundation, Attributs, Doctrine ORM, Twig, Architecture Symfony et projet complet.
+
+[🚀 Accéder au module](../courses/fr-symfony/index.qmd){.btn .btn-primary .btn-sm} [📋 Fiche 3e année](CCI/3/index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::::
+
+---
+
+## MyDigitalSchool
+
+:::: {.module-cards}
+
+::: {.module-card .accent-ops}
+::: {.module-meta}
+DEVOPS · CONTENEURISATION
+:::
+### 🐳 Docker & Orchestration
+Concept de conteneur, création et manipulation d'images/conteneurs, orchestration avec Docker Compose.
+
+[🚀 Accéder au module](../courses/fr-docker/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.module-card .accent-ops}
+::: {.module-meta}
+SYSTÈME · PRODUCTION
+:::
+### 🐧 GNU/Linux Avancé
+Monitoring & alerting (Grafana, ELK), tests de charge, sécurité (UFW) et maintenance de serveurs en production.
+
+[🚀 Accéder au module](../courses/fr-linux/index.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::::
+
+---
+
+## Campus Numérique & Ressources transverses
+
+:::: {.module-cards}
+
+::: {.module-card .accent-guides}
+::: {.module-meta}
+INFRASTRUCTURE · GUIDES
+:::
+### 🔀 Traefik, SSH & Environnements
+Guides pratiques utilisés en atelier : reverse-proxy Traefik, clés SSH, installation PHP & Node.js.
+
+[📘 Guide Traefik](../guide/traefik_fr.qmd){.btn .btn-primary .btn-sm} [🔑 Guide SSH](../guide/ssh_fr.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::::

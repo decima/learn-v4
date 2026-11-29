@@ -1,0 +1,30 @@
+---
+title: "GNU/Linux & Systèmes"
+subtitle: "Des fondamentaux Unix/Linux jusqu'au monitoring, tests de charge et maintenance serveur"
+toc: false
+format: html
+---
+
+Ce module regroupe le cours **Systèmes & GNU/Linux** (Gobelins B1) ainsi que le module **GNU/Linux Avancé** (MyDigitalSchool), couvrant l'histoire des systèmes d'exploitation, la ligne de commande, l'arborescence, la sécurité, le monitoring et la maintenance de serveurs en production.
+
+## Cours
+
+| # | Chapitre | Web | PDF (Typst) |
+|---|---|---|---|
+| 1 | Introduction aux systèmes d'exploitation | [Lire](1-intro-systemes.qmd) | [📄 PDF](1-intro-systemes.pdf) |
+| 2 | Commandes essentielles, permissions et éditeurs | [Lire](2-commandes.qmd) | [📄 PDF](2-commandes.pdf) |
+| 3 | Arborescence, répertoires et chemins | [Lire](3-dossiers.qmd) | [📄 PDF](3-dossiers.pdf) |
+| 4 | GNU/Linux Avancé — Monitoring, tests de charge & maintenance | [Lire](4-linux-avance.qmd) | [📄 PDF](4-linux-avance.pdf) |
+
+## Travaux Pratiques
+
+| Sujet | Web | PDF (Typst) |
+|---|---|---|
+| TP 1 — Découverte d'Ubuntu, SSH et commandes de base | [Ouvrir](exercices/1-tp-linux.qmd) | [📄 PDF](exercices/1-tp-linux.pdf) |
+| TP 2 — Hackerman (challenge ligne de commande Linux) | [Ouvrir](exercices/2-tp-linux.qmd) | [📄 PDF](exercices/2-tp-linux.pdf) |
+| TP 3 — Git en ligne de commande sous Linux | [Ouvrir](exercices/3-tp-linux.qmd) | [📄 PDF](exercices/3-tp-linux.pdf) |
+
+## Pré-requis & guides utiles
+
+- [Welcome et pré-requis (client SSH)](../../guide/welcome_fr.qmd)
+- [SSH, c'est quoi ?](../../guide/ssh_fr.qmd)

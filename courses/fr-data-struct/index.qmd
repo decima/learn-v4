@@ -1,0 +1,29 @@
+---
+title: "Structures de données"
+subtitle: "Typage, formats d'échange, structures récursives et complexité algorithmique"
+toc: false
+format: html
+---
+
+::: {.action-bar}
+[📚 Télécharger le polycopié complet du module (PDF Typst)](polycopie-structures-de-donnees.pdf){.btn .btn-primary .btn-sm}
+[📋 Syllabus CCI (PDF)](../../formations/CCI/2/data-structures.pdf){.btn .btn-outline-secondary .btn-sm}
+:::
+
+## Cours (Web · PDF Typst · Slides Reveal.js)
+
+| # | Chapitre | Web | PDF (Typst) | Slides (Reveal.js) |
+|---|---|---|---|---|
+| 0 | Présentation du module (2026-2027) | [Lire](presentation_datastruct.qmd) | [📄 PDF](presentation_datastruct.pdf) | [🖥️ Slides](presentation_datastruct.slides.html){target="_blank"} |
+| 1 | Types de données | [Lire](1_data_types.qmd) | [📄 PDF](1_data_types.pdf) | [🖥️ Slides](1_data_types.slides.html){target="_blank"} |
+| 2 | Formats de données | [Lire](2_formats.qmd) | [📄 PDF](2_formats.pdf) | [🖥️ Slides](2_formats.slides.html){target="_blank"} |
+| 3 | Listes, arbres et graphes | [Lire](3_list_trees_graphs.qmd) | [📄 PDF](3_list_trees_graphs.pdf) | [🖥️ Slides](3_list_trees_graphs.slides.html){target="_blank"} |
+
+## Travaux Pratiques & Évaluation
+
+| Sujet | Web | PDF (Typst) |
+|---|---|---|
+| TP 1 — Types de données | [Ouvrir](exercices/1_tp_data_types.qmd) | [📄 PDF](exercices/1_tp_data_types.pdf) |
+| TP 2 — Formats de données | [Ouvrir](exercices/2_tp_formats.qmd) | [📄 PDF](exercices/2_tp_formats.pdf) |
+| TP 3 — Listes, arbres et graphes | [Ouvrir](exercices/3_tp_list_trees_graphs.qmd) | [📄 PDF](exercices/3_tp_list_trees_graphs.pdf) |
+| **Évaluation — Aventure textuelle** | [Ouvrir](exercices/eval_fr_data_struct.qmd) | [📄 PDF](exercices/eval_fr_data_struct.pdf) |

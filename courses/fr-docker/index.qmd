@@ -1,0 +1,56 @@
+---
+title: "Docker & Conteneurisation"
+subtitle: "Conteneurs LXC/Docker, création d'images et orchestration avec Docker Compose"
+toc: false
+format: html
+---
+
+Ce module (issu du cursus **MyDigitalSchool** et des travaux pratiques Docker) couvre la découverte de la conteneurisation, la manipulation d'images et de conteneurs, la création de `Dockerfile` (y compris multi-stage) et l'orchestration d'une stack complète avec **Docker Compose**.
+
+## Objectifs du module
+
+### 1. Découvrir le concept de conteneur
+
+- Présentation du concept **LXC** (Linux Containers)
+- Présentation du concept **Docker** et de son architecture (client, daemon, registre)
+- Présentation de l'écosystème (Docker Hub, OCI, conteneurs vs machines virtuelles)
+
+### 2. Savoir créer et manipuler des conteneurs
+
+- Manipuler des images Docker : récupérer une image existante, publier l'image de son application sur le Docker Hub
+- Conteneuriser une application : écrire un `Dockerfile`, créer une image *multi-stage*
+- Gérer le système de fichiers Docker (couches, volumes, *bind mounts*)
+
+### 3. Savoir orchestrer des conteneurs
+
+- Découvrir **Docker Compose**
+- Mettre en place une stack applicative complète **PHP-FPM / MySQL / Nginx**
+- Configurer des réseaux Docker sécurisés et cloisonnés, et exposer un conteneur vers l'extérieur
+
+## Déroulé pédagogique
+
+| Séance | Objectifs pédagogiques | Contenus associés |
+|---|---|---|
+| Séance 1 | Présentation du concept LXC/Docker et écosystème des conteneurs | [Installation de Docker](1-installation.qmd) & [TP 1 — Docker](2-tp-docker.qmd) |
+| Séance 2 | Conteneuriser une application (`Dockerfile`, images multi-stage, volumes) | [TP 1 — Docker](2-tp-docker.qmd) & [TP 2 — Docker Compose](3-tp-docker-compose.qmd) |
+| Séance 3 | Orchestration multi-conteneurs et réseaux cloisonnés | [TP 2 — Docker Compose](3-tp-docker-compose.qmd) |
+
+## Supports & Travaux Pratiques
+
+| # | Document | Web | PDF (Typst) |
+|---|---|---|---|
+| 1 | Installation de Docker & Docker Compose | [Lire](1-installation.qmd) | [📄 PDF](1-installation.pdf) |
+| 2 | TP 1 — Premiers pas avec Docker | [Ouvrir](2-tp-docker.qmd) | [📄 PDF](2-tp-docker.pdf) |
+| 3 | TP 2 — Orchestration avec Docker Compose (Stack Symfony) | [Ouvrir](3-tp-docker-compose.qmd) | [📄 PDF](3-tp-docker-compose.pdf) |
+
+## Modalités d'évaluation
+
+- **Cheatsheet** des commandes Docker essentielles (à réaliser individuellement)
+- **Projet en binôme** : conteneurisation et orchestration d'une application complète avec Docker Compose
+
+## Ressources complémentaires
+
+- [Docker Engine — Documentation officielle d'installation](https://docs.docker.com/engine/install/)
+- [What is Docker? — IBM Cloud Learn](https://www.ibm.com/cloud/learn/docker)
+- [Containers as Cookies: How to Use Containers](http://kaslin.rocks/container-cookies/)
+- [Guide Traefik — Reverse Proxy pour Docker](../../guide/traefik_fr.qmd)

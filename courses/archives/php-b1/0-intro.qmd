@@ -1,0 +1,66 @@
+---
+title: "0 — Introduction à PHP"
+subtitle: "Qu'est-ce que PHP, pourquoi l'apprendre et histoire du langage"
+format:
+  html: default
+  typst: default
+---
+
+::: {.content-visible when-format="html" .action-bar}
+[📄 Télécharger en PDF (Typst)](0-intro.pdf){.btn .btn-primary .btn-sm}
+:::
+
+## PHP, c'est quoi ? 🐘
+
+**PHP** (acronyme récursif pour *PHP: Hypertext Preprocessor*) est un langage de script généraliste et Open Source, spécialement conçu pour le développement d'applications web. Il s'intègre très facilement au HTML :
+
+```php
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Exemple</title>
+  </head>
+  <body>
+    <?php
+      echo "Bonjour, je suis un script PHP !";
+    ?>
+  </body>
+</html>
+```
+
+Le code PHP est inclus entre une balise de début `<?php` et une balise de fin `?>` qui indiquent au serveur web d'interpréter le code.
+
+Ce qui distingue PHP d'un langage exécuté côté navigateur comme JavaScript, c'est que **le code PHP est exécuté sur le serveur**, générant ainsi le HTML envoyé au client. Le client ne reçoit que le résultat du script, jamais le code source PHP.
+
+## Pourquoi apprendre PHP ?
+
+![](images/dead-php.jpg){width="55%" fig-align="center"}
+
+On lit régulièrement sur Internet que « PHP est mort »… alors pourquoi l'apprendre ?
+
+::: {.callout-note}
+Plus de **75 % des sites web** dans le monde tournent encore sur PHP (WordPress, Symfony, Laravel, Drupal, PrestaShop…).
+:::
+
+![](images/php-usages.png){width="70%" fig-align="center"}
+
+### Qui l'utilise (ou l'a popularisé à grande échelle) ?
+
+- **Wikipedia**
+- **Facebook** (via son dialecte dérivé Hack / HHVM)
+- **Baidu**, **Etsy**, **Slack**, **BlaBlaCar**, **Dailymotion**…
+
+## Un peu d'histoire
+
+- **1994** : **Rasmus Lerdorf** crée PHP pour son site personnel, puis le rend Open Source en **1995**.
+- **1998** : sortie de **PHP 3.0**, réécrit par **Zeev Suraski** et **Andi Gutmans**, et naissance de la mascotte : l'**ElePHPant**.
+
+![](images/logo-elephpant.png){width="220px" fig-align="center"}
+
+- **2000** : **PHP 4.0** et le **Zend Engine** (**Ze**ev & A**nd**i).
+- **2004** : **PHP 5.0** introduit un modèle orienté objet moderne. Le chantier PHP 6 (support Unicode natif) est finalement abandonné en **2010** pour des raisons de performances.
+- **2015** : **PHP 7.0** apporte une refonte majeure du moteur, doublant les performances par rapport à PHP 5.6, suivi de PHP 7.2 (2017), 7.3 (2018) et 7.4 (2019).
+
+::: {.callout-note}
+**PHP 8.0** est sorti le 26 novembre 2020 (avec compilateur JIT, types d'union, `match`, attributs…). Ce cours d'archive a été rédigé pour PHP 8.
+:::
