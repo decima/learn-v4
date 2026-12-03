@@ -26,7 +26,7 @@ On va utiliser l'instance Neo4j (DozerDB, support multi-database activé) :
 {{< /callout >}}
 
 {{< callout type="tip" >}}
-**Sans installation** : ouvrez `05_tp_neo4j.ipynb` dans votre dossier du [playground](https://playground.h91.co) et écrivez directement votre Cypher. La base se choisit avec `// exercice:2 base:lego` (à la place de `:use`). Gardez Neo4j Browser pour la vue graphe.
+**Sans installation** : ouvrez `05_tp_neo4j.ipynb` dans votre dossier du [playground](https://playground.h91.co) et écrivez directement votre Cypher. La base se choisit avec `:use lego` et reste active pour les cellules suivantes. Gardez Neo4j Browser pour la vue graphe.
 {{< /callout >}}
 
 ## Exercice 1

@@ -57,7 +57,7 @@ python3 -m unittest discover -s tp-kernels
 
 Les kernels Node écrivent chaque cellule dans `<compte>/<redis|mongodb>/exercices/exN.js`, puis lancent `node index.js exN`. `// exercice:N` sépare les déclarations partagées (au-dessus) du code exécuté (en dessous). `etuN` utilise la base Redis `N` et `etuN_tpmongo` ; le formateur utilise la base Redis `31`.
 
-Les kernels de requête directe choisissent la base dans le marqueur (`-- exercice:2 base:imdb`, `// exercice:2 base:lego`), par défaut celle du compte. Affichage limité à 100 lignes, requêtes à 60 s (`QUERY_TIMEOUT`).
+Les kernels PostgreSQL et Neo4j retiennent la base choisie avec `\c imdb` ou `:use lego`, par défaut celle du compte. `-- exercice:2 base:imdb` ne vaut que pour sa cellule. Affichage limité à 100 lignes, requêtes à 60 s (`QUERY_TIMEOUT`).
 
 ## Sécurité avant exposition publique
 

@@ -12,7 +12,7 @@ for user in $USERS; do
     [ -e "$tpl" ] || continue
     base="$(basename "$tpl")"
     if [ ! -f "/notebooks/${user}/${base}" ]; then
-      sed "s/CREATE DATABASE etuN/CREATE DATABASE ${user}/" "$tpl" > "/notebooks/${user}/${base}"
+      sed "s/etuN/${user}/g" "$tpl" > "/notebooks/${user}/${base}"
     fi
   done
   for connector in /opt/connectors/*/; do

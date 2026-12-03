@@ -6,6 +6,7 @@ services:
     image: postgres:17-alpine
     container_name: tp-postgres
     restart: unless-stopped
+    shm_size: 1gb # Requêtes parallèles simultanées : 64 Mo par défaut ne suffisent pas
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:-tp_pg_admin_2026}

@@ -19,23 +19,27 @@ def cell_text(value: object) -> str:
     return "NULL" if value is None else str(value)
 
 
-def table_footer(table: Table) -> str:
+def with_database(database: str, text: str) -> str:
+    return f"{database} · {text}" if database else text
+
+
+def table_footer(table: Table, database: str) -> str:
     if table.truncated:
-        return f"{MAX_ROWS} premières lignes affichées, résultat tronqué (ajoutez LIMIT)"
-    return f"{len(table.rows)} ligne(s)"
+        return with_database(database, f"{MAX_ROWS} premières lignes affichées, résultat tronqué (ajoutez LIMIT)")
+    return with_database(database, f"{len(table.rows)} ligne(s)")
 
 
-def table_html(table: Table) -> str:
+def table_html(table: Table, database: str) -> str:
     header = "".join(f"<th>{escape(column)}</th>" for column in table.columns)
     rows = "".join(
         "<tr>" + "".join(f"<td>{escape(cell_text(value))}</td>" for value in row) + "</tr>" for row in table.rows
     )
-    return f"<table><thead><tr>{header}</tr></thead><tbody>{rows}</tbody></table><small>{table_footer(table)}</small>"
+    return f"<table><thead><tr>{header}</tr></thead><tbody>{rows}</tbody></table><small>{escape(table_footer(table, database))}</small>"
 
 
-def table_plain(table: Table) -> str:
+def table_plain(table: Table, database: str) -> str:
     lines = [" | ".join(table.columns), *(" | ".join(map(cell_text, row)) for row in table.rows)]
-    return "\n".join([*lines, f"({table_footer(table)})"])
+    return "\n".join([*lines, f"({table_footer(table, database)})"])
 
 
 class QueryKernel(Kernel):
@@ -47,10 +51,13 @@ class QueryKernel(Kernel):
 
     def _show(self, result: Result) -> None:
         if isinstance(result, Table):
-            data = {"text/html": table_html(result), "text/plain": table_plain(result)}
+            data = {
+                "text/html": table_html(result, self.backend.database),
+                "text/plain": table_plain(result, self.backend.database),
+            }
             self.send_response(self.iopub_socket, "display_data", {"data": data, "metadata": {}})
             return
-        self.send_response(self.iopub_socket, "stream", {"name": "stdout", "text": result + "\n"})
+        self.send_response(self.iopub_socket, "stream", {"name": "stdout", "text": with_database(self.backend.database, result) + "\n"})
 
     def do_execute(self, code, silent, store_history=True, user_expressions=None, allow_stdin=False):
         success = {"status": "ok", "execution_count": self.execution_count, "payload": [], "user_expressions": {}}

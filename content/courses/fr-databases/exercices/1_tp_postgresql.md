@@ -27,7 +27,7 @@ Pour chaque question, il est demandé de fournir la commande SQL utilisée pour 
 {{< /callout >}}
 
 {{< callout type="tip" >}}
-**Sans installation** : ouvrez `01_tp_postgresql.ipynb` dans votre dossier du [playground](https://playground.h91.co) et écrivez directement votre SQL. La base se choisit avec `-- exercice:2 base:imdb`.
+**Sans installation** : ouvrez `01_tp_postgresql.ipynb` dans votre dossier du [playground](https://playground.h91.co) et écrivez directement votre SQL. La base se choisit avec `\c imdb` et reste active pour les cellules suivantes.
 {{< /callout >}}
 
 ## Exercice 1 - Création de la base de données
@@ -97,4 +97,5 @@ Utilisez la base de données `imdb` fournie pour répondre aux questions suivant
 11. Combien y a-t-il d'acteurs et actrices en base (personnes ayant déjà eu un rôle d'acteur/actrice dans un film) ? *(Indice : dans `principals.category`, vérifiez les deux catégories `'actor'` et `'actress'`.)*
 12. Dans combien de films `Brad Pitt` a-t-il joué ?
 13. Et avec combien de réalisateurs différents a-t-il tourné ?
-14. Combien d'acteurs/actrices ont été leurs propres réalisateurs ?
+14. Combien d'acteurs/actrices ont été leurs propres réalisateurs, dans un film sorti **depuis 2020** ?
+15. **(Bonus)** Retirez le filtre sur l'année et affichez le plan avec `EXPLAIN` (**sans `ANALYZE`**, qui exécuterait la requête). Pourquoi est-elle beaucoup plus lente ?
