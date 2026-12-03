@@ -165,6 +165,7 @@ services:
     environment:
       EMBED_MODEL: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
       PORT: "8085"
+      EMBEDDER_PASSWORD: ${EMBEDDER_PASSWORD:-}
     ports:
       - "${EMBEDDER_PORT:-8085}:8085"
     volumes:

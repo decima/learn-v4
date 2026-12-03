@@ -48,18 +48,30 @@ class PostgresBackend:
     syntax = "sql"
 
     def run(self, code: str) -> Iterator[Result]:
-        with psycopg.connect(
-            host=os.environ["PG_HOST"],
-            user="students",
-            password=os.environ["PG_STUDENT_PASSWORD"],
-            dbname=selected_database(code),
-            autocommit=True,
-            connect_timeout=5,
-            options=f"-c statement_timeout={TIMEOUT_SECONDS}s",
-        ) as connection:
+        with self._connect(selected_database(code)) as connection:
             for statement in sqlparse.parse(code):
                 if statement.token_first(skip_cm=True) is not None:
                     yield self._execute(connection, statement)
+
+    @staticmethod
+    def _connect(database: str) -> psycopg.Connection:
+        try:
+            return psycopg.connect(
+                host=os.environ["PG_HOST"],
+                user="students",
+                password=os.environ["PG_STUDENT_PASSWORD"],
+                dbname=database,
+                autocommit=True,
+                connect_timeout=5,
+                options=f"-c statement_timeout={TIMEOUT_SECONDS}s",
+            )
+        except psycopg.OperationalError as error:
+            if f'database "{database}" does not exist' not in str(error):
+                raise
+            raise ValueError(
+                f"La base « {database} » n'existe pas encore. Créez-la dans une cellule à part :\n"
+                f"-- exercice:1 base:postgres\nCREATE DATABASE {database};"
+            ) from error
 
     def _execute(self, connection: psycopg.Connection, statement: sqlparse.sql.Statement) -> Result:
         if statement.get_type() == "SELECT":
