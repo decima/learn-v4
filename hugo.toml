@@ -1,0 +1,93 @@
+baseURL = 'https://h91.co/'
+languageCode = 'fr-FR'
+defaultContentLanguage = 'fr'
+theme = 'simple_learn'
+title = 'h91.co'
+disablePathToLower = true
+uglyURLs = false
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = "Plateforme de cours d'Henri Larget — Données, Développement Web, Systèmes & DevOps"
+  githubURL = "https://github.com/decima/learn-v4"
+  author = "Henri Larget"
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[outputFormats.polycopie]
+  mediaType = 'text/html'
+  baseName = 'polycopie'
+  isHTML = true
+  isPlainText = false
+  notAlternative = false
+
+[[cascade]]
+  outputs = ['HTML', 'RSS', 'polycopie']
+  [cascade._target]
+    kind = 'section'
+    path = '/courses/*'
+
+[module]
+  [[module.mounts]]
+    source = 'content'
+    target = 'content'
+  [[module.mounts]]
+    source = 'resources'
+    target = 'static/resources'
+  [[module.mounts]]
+    source = 'assets'
+    target = 'static/assets'
+  [[module.mounts]]
+    source = 'fonts'
+    target = 'static/fonts'
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+    title = true
+
+[markup.goldmark.renderHooks.link]
+  enableDefault = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  anchorLineNos = false
+  codeFences = true
+  guessSyntax = false
+  lineNos = false
+  lineNumbersInTable = true
+  noClasses = false
+  style = 'github'
+  tabWidth = 4
+  wrapperClass = 'highlight'
+
+[menu]
+  [[menu.main]]
+    identifier = 'home'
+    name = 'Accueil'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    identifier = 'disciplines'
+    name = 'Cours par discipline'
+    url = '/courses/'
+    weight = 20
+  [[menu.main]]
+    identifier = 'formations'
+    name = 'Écoles'
+    url = '/formations/'
+    weight = 30
+  [[menu.main]]
+    identifier = 'guides'
+    name = 'Guides'
+    url = '/guide/'
+    weight = 40
+  [[menu.main]]
+    identifier = 'about'
+    name = 'À propos'
+    url = '/about/'
+    weight = 50

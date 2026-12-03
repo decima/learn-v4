@@ -1,0 +1,34 @@
+{{- $w := "" -}}
+{{- $flex := "" -}}
+{{- $reveal := false -}}
+{{- if .IsNamedParams -}}
+  {{- $w = .Get "width" | default "" -}}
+  {{- $flex = .Get "flex" | default "" -}}
+  {{- $reveal = or (eq (.Get "reveal") "true") (eq (.Get "fragment") "true") -}}
+{{- else -}}
+  {{- if gt (len .Params) 0 -}}
+    {{- $first := .Get 0 -}}
+    {{- if strings.Contains $first "%" -}}
+      {{- $w = $first -}}
+    {{- else if hasPrefix $first "flex-" -}}
+      {{- $flex = strings.TrimPrefix "flex-" $first -}}
+    {{- else if or (eq $first "reveal") (eq $first "fragment") -}}
+      {{- $reveal = true -}}
+    {{- else -}}
+      {{- $w = $first -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $classes := slice "column" -}}
+{{- if $w -}}
+  {{- $classes = $classes | append "column-sized" -}}
+  {{- if strings.HasSuffix $w "%" -}}
+    {{- $grow := strings.TrimSuffix "%" $w -}}
+    {{- $classes = $classes | append (printf "col-w-%s" $grow) -}}
+  {{- end -}}
+{{- else if $flex -}}
+  {{- $classes = $classes | append (printf "flex-%s" $flex) -}}
+{{- else -}}
+  {{- $classes = $classes | append "flex-1" -}}
+{{- end -}}
+<div class="{{ delimit $classes " " }}"{{ with $w }} style="--col-w: {{ . }};"{{ end }}{{ if $reveal }} reveal="true"{{ end }}>{{- .Inner | .Page.RenderString -}}</div>

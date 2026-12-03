@@ -1,0 +1,9 @@
+{{- $page := .page -}}
+{{- $url := .url | default "" -}}
+{{- $res := $url -}}
+{{- if and (ne $url "") (not (hasPrefix $url "http://")) (not (hasPrefix $url "https://")) (not (hasPrefix $url "mailto:")) (not (hasPrefix $url "tel:")) (not (hasPrefix $url "data:")) (not (hasPrefix $url "#")) (not (hasPrefix $url "/")) -}}
+  {{- if and $page $page.File -}}
+    {{- $res = path.Clean (printf "/%s%s" $page.File.Dir $url) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}

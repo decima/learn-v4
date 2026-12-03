@@ -1,0 +1,30 @@
+{{- $text := "" -}}
+{{- $alt := "Information de contact" -}}
+{{- $size := 32 -}}
+{{- if .IsNamedParams -}}
+  {{- $text = .Get "text" | default "" -}}
+  {{- $alt = .Get "alt" | default $alt -}}
+  {{- with .Get "size" -}}{{- $size = int . -}}{{- end -}}
+{{- else -}}
+  {{- if gt (len .Params) 0 -}}
+    {{- $text = .Get 0 -}}
+    {{- if gt (len .Params) 1 -}}{{- $alt = .Get 1 -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $text = strings.TrimSpace $text -}}
+{{- if $text -}}
+  {{- $canvas := resources.Get "text-img/canvas.png" -}}
+  {{- $font := resources.Get "text-img/IBMPlexMono-Bold.ttf" -}}
+  {{- $runes := strings.RuneCount $text -}}
+  {{- $charW := math.Ceil (mul (float $size) 0.62) -}}
+  {{- $padX := 12 -}}
+  {{- $w := int (add (mul $runes $charW) (mul $padX 2)) -}}
+  {{- $h := int (math.Ceil (mul (float $size) 1.5)) -}}
+  {{- $y := int (math.Round (mul (float $size) 0.22)) -}}
+  {{- $resized := $canvas.Resize (printf "%dx%d png" $w $h) -}}
+  {{- $opts := dict "color" "#0f172a" "size" $size "x" $padX "y" $y "font" $font -}}
+  {{- $img := $resized.Filter (images.Text $text $opts) -}}
+  {{- $hash := md5 (printf "%s-%d" $text $size) | truncate 12 "" -}}
+  {{- $out := $img | resources.Copy (printf "images/txt-%s.png" $hash) -}}
+<img src="{{ $out.RelPermalink }}" alt="{{ $alt }}" class="text-as-image" width="{{ div $out.Width 2 }}" height="{{ div $out.Height 2 }}" loading="lazy" decoding="async" />
+{{- end -}}

@@ -1,28 +1,32 @@
 # syntax=docker/dockerfile:1
-# Multi-stage build: Quarto + Typst + Python generators -> lightweight nginx static site
+# Multi-stage build: Hugo Extended + Node 22 + Python generators -> lightweight nginx static site
 
-FROM python:3.12-slim-bookworm AS builder
+FROM node:22-bookworm-slim AS builder
 
-ARG QUARTO_VERSION=1.6.42
+ARG HUGO_VERSION=0.147.3
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     ca-certificates \
-    && pip install --no-cache-dir pyyaml \
+    python3 \
+    python3-yaml \
     && ARCH="$(dpkg --print-architecture)" \
-    && curl -fsSL "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-${ARCH}.deb" -o /tmp/quarto.deb \
-    && dpkg -i /tmp/quarto.deb \
-    && rm -f /tmp/quarto.deb \
+    && curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-${ARCH}.tar.gz" \
+       | tar -xz -C /usr/local/bin hugo \
+    && chmod +x /usr/local/bin/hugo \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /site
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
 COPY . .
 
 RUN python3 scripts/generate_syllabi.py \
-    && python3 scripts/generate_polycopies.py \
-    && quarto render
+    && hugo --gc --minify --cleanDestinationDir
 
-# Lightweight production image serving _site/
+# Lightweight production image serving public/
 FROM nginx:alpine AS serve
-COPY --from=builder /site/_site /usr/share/nginx/html
+COPY --from=builder /site/public /usr/share/nginx/html
 EXPOSE 80

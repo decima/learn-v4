@@ -1,0 +1,155 @@
+/* Chroma Light (GitHub) */
+:root,
+[data-theme="h91-light"] {
+  --chroma-fg: #1f2328;
+  --chroma-hl: #e5e5e5;
+  --chroma-ln: #7f7f7f;
+  --chroma-k: #cf222e;
+  --chroma-na: #1f2328;
+  --chroma-no: #0550ae;
+  --chroma-nf: #6639ba;
+  --chroma-nl: #990000;
+  --chroma-nn: #24292e;
+  --chroma-bp: #6a737d;
+  --chroma-nv: #953800;
+  --chroma-s: #0a3069;
+  --chroma-ss: #032f62;
+  --chroma-p: #1f2328;
+  --chroma-c: #57606a;
+  --chroma-gd-fg: #82071e;
+  --chroma-gd-bg: #ffebe9;
+  --chroma-gi-fg: #116329;
+  --chroma-gi-bg: #dafbe1;
+}
+
+.bg { background-color: #ffffff; }
+.chroma {
+  background-color: transparent;
+  color: var(--chroma-fg, #1f2328);
+}
+.prose .highlight,
+.prose .highlight pre,
+.prose pre,
+.highlight .chroma,
+.chroma .cl,
+.chroma .l,
+.chroma .w {
+  color: var(--chroma-fg, #1f2328);
+}
+.chroma .err { color: inherit; background-color: transparent; }
+.chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+.chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+.chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+.chroma .hl { background-color: var(--chroma-hl, #e5e5e5); }
+.chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: var(--chroma-ln, #7f7f7f); }
+.chroma .line { display: flex; }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: var(--chroma-k, #cf222e); }
+.chroma .na, .chroma .nc, .chroma .nx { color: var(--chroma-na, #1f2328); }
+.chroma .no, .chroma .nd, .chroma .nt, .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .o, .chroma .ow { color: var(--chroma-no, #0550ae); }
+.chroma .ni, .chroma .nb, .chroma .nf, .chroma .fm { color: var(--chroma-nf, #6639ba); }
+.chroma .nl { color: var(--chroma-nl, #990000); font-weight: bold; }
+.chroma .nn { color: var(--chroma-nn, #24292e); }
+.chroma .bp { color: var(--chroma-bp, #6a737d); }
+.chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm { color: var(--chroma-nv, #953800); }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1 { color: var(--chroma-s, #0a3069); }
+.chroma .ss { color: var(--chroma-ss, #032f62); }
+.chroma .p, .chroma .ge, .chroma .go { color: var(--chroma-p, #1f2328); }
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: var(--chroma-c, #57606a); }
+.chroma .gd { color: var(--chroma-gd-fg, #82071e); background-color: var(--chroma-gd-bg, #ffebe9); }
+.chroma .gi { color: var(--chroma-gi-fg, #116329); background-color: var(--chroma-gi-bg, #dafbe1); }
+.chroma .gl { text-decoration: underline; }
+
+/* Chroma Dark (GitHub Dark) — screen only, never in print */
+@media screen {
+  [data-theme="h91-dark"] {
+    --chroma-fg: #e6edf3;
+    --chroma-hl: #1f2937;
+    --chroma-ln: #8b949e;
+    --chroma-k: #ff7b72;
+    --chroma-na: #e6edf3;
+    --chroma-no: #79c0ff;
+    --chroma-nf: #d2a8ff;
+    --chroma-nl: #ff7b72;
+    --chroma-nn: #e6edf3;
+    --chroma-bp: #8b949e;
+    --chroma-nv: #ffa657;
+    --chroma-s: #a5d6ff;
+    --chroma-ss: #a5d6ff;
+    --chroma-p: #e6edf3;
+    --chroma-c: #8b949e;
+    --chroma-gd-fg: #ffdcd7;
+    --chroma-gd-bg: #67060c;
+    --chroma-gi-fg: #aff5b4;
+    --chroma-gi-bg: #033a16;
+  }
+}
+
+/* Keep slide canvas & code blocks strictly in light palette regardless of global theme */
+.presentation,
+[data-theme="h91-dark"] .presentation {
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f7fb;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #1e293b;
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #475569;
+  --color-secondary-content: #ffffff;
+  --color-accent: #6d28d9;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f172a;
+  --color-neutral-content: #f8fafc;
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #047857;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --h91-canvas: #fbfcfd;
+  --h91-surface: #ffffff;
+  --h91-surface-soft: #f4f7fb;
+  --h91-border: #e2e8f0;
+  --h91-border-strong: #cbd5e1;
+  --h91-text: #1e293b;
+  --h91-text-heading: #0f172a;
+  --h91-text-muted: #64748b;
+  --h91-primary: #2563eb;
+  --h91-primary-soft: rgba(37, 99, 235, 0.08);
+  --tw-prose-pre-code: #1f2328;
+  --tw-prose-pre-bg: #f8fafc;
+  --chroma-fg: #1f2328;
+  --chroma-hl: #e5e5e5;
+  --chroma-ln: #7f7f7f;
+  --chroma-k: #cf222e;
+  --chroma-na: #1f2328;
+  --chroma-no: #0550ae;
+  --chroma-nf: #6639ba;
+  --chroma-nl: #990000;
+  --chroma-nn: #24292e;
+  --chroma-bp: #6a737d;
+  --chroma-nv: #953800;
+  --chroma-s: #0a3069;
+  --chroma-ss: #032f62;
+  --chroma-p: #1f2328;
+  --chroma-c: #57606a;
+  --chroma-gd-fg: #82071e;
+  --chroma-gd-bg: #ffebe9;
+  --chroma-gi-fg: #116329;
+  --chroma-gi-bg: #dafbe1;
+}
+
+.presentation .highlight {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #1f2328 !important;
+}
+.presentation .highlight pre,
+.presentation .highlight .chroma,
+.presentation .chroma .cl,
+.presentation .chroma .l,
+.presentation .chroma .w {
+  color: #1f2328;
+}

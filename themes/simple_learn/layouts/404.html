@@ -1,0 +1,40 @@
+{{ define "breadcrumb" }}{{ end }}
+
+{{ define "main" }}
+<div class="max-w-2xl mx-auto py-8">
+  <h1 class="title mb-4">Page introuvable (404)</h1>
+  <p class="mb-4">La page demandée n'existe pas ou a été déplacée. Vous pouvez revenir à <a href="{{ "/" | relURL }}" class="link link-primary">l'accueil</a>, consulter <a href="{{ "/courses/" | relURL }}" class="link link-primary">le catalogue des cours</a> ou explorer l'une de ces pages :</p>
+  {{- $suggestions := slice -}}
+  {{- range site.RegularPages -}}
+    {{- $suggestions = $suggestions | append (dict "title" (partial "title.html" . | htmlUnescape | strings.TrimSpace) "url" .RelPermalink) -}}
+  {{- end -}}
+  <input id="random-pages-data" type="hidden" value="{{ $suggestions | jsonify }}" />
+  <ul id="random-pages" class="list-disc pl-5 space-y-1.5"></ul>
+  <div class="mt-6">
+    <a href="{{ "/" | relURL }}" class="btn btn-primary btn-sm">Retour à l'accueil</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var dataEl = document.getElementById('random-pages-data');
+    var container = document.getElementById('random-pages');
+    if (!dataEl || !container) return;
+    var pages = [];
+    try { pages = JSON.parse(dataEl.value || '[]'); } catch (_) { return; }
+    var picked = [];
+    while (picked.length < 5 && pages.length > 0) {
+      var idx = Math.floor(Math.random() * pages.length);
+      picked.push(pages.splice(idx, 1)[0]);
+    }
+    picked.forEach(function (page) {
+      var li = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = page.url;
+      link.textContent = page.title;
+      link.className = 'link link-primary';
+      li.appendChild(link);
+      container.appendChild(li);
+    });
+  })();
+</script>
+{{ end }}

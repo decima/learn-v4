@@ -1,0 +1,11 @@
+{{- $items := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- $items = $items | append (dict
+    "title" (.Title | htmlUnescape)
+    "subtitle" ((or .Params.description .Params.subtitle | default "") | htmlUnescape)
+    "permalink" .RelPermalink
+    "section" (.Section | default "page")
+    "summary" (.Plain | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | strings.Truncate 400 | htmlUnescape)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

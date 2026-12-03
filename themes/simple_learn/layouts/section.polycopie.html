@@ -1,0 +1,157 @@
+{{ define "printLayout" }}polycopie{{ end }}
+
+{{ define "breadcrumb" }}
+  <div class="container mx-auto px-4 sm:px-6 pt-2 relative z-10">
+    <div class="breadcrumbs text-xs text-base-content/70 py-1">
+      <ul>
+        {{- range .Ancestors.Reverse }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ if .IsHome }}Accueil{{ else }}{{ partial "title.html" . }}{{ end }}</a>
+          </li>
+        {{- end }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a>
+        </li>
+        <li class="font-medium text-base-content">Polycopié complet</li>
+      </ul>
+    </div>
+  </div>
+{{ end }}
+
+{{ define "main" }}
+  {{- $sidebar := partial "courseSidebar.html" . -}}
+  {{- $hasSidebar := ne (strings.TrimSpace $sidebar) "" -}}
+  {{- $articleCols := cond $hasSidebar "lg:col-span-9" "lg:col-span-12" -}}
+
+  {{- /* Collect course chapters in pedagogical order: Cours -> Exercices/TPs -> Évaluation -> Autres */ -}}
+  {{- $allPages := .RegularPagesRecursive -}}
+  {{- $groups := slice
+    (dict "key" "1_course" "label" "Cours")
+    (dict "key" "1_courses" "label" "Cours")
+    (dict "key" "2_exercise" "label" "Exercices / TPs")
+    (dict "key" "3_evaluation" "label" "Évaluation")
+    (dict "key" "Resources" "label" "Ressources")
+    (dict "key" "" "label" "Compléments")
+  -}}
+
+  {{- $ordered := slice -}}
+  {{- range $g := $groups -}}
+    {{- $matched := slice -}}
+    {{- if eq $g.key "" -}}
+      {{- $matched = where $allPages "Params.type" nil -}}
+    {{- else -}}
+      {{- $matched = where $allPages "Params.type" $g.key -}}
+    {{- end -}}
+    {{- /* Sort by level (when present), then weight */ -}}
+    {{- $withLevel := where $matched "Params.level" "!=" nil -}}
+    {{- $noLevel := where $matched "Params.level" nil -}}
+    {{- $sorted := slice -}}
+    {{- range ($withLevel.GroupByParam "level") -}}
+      {{- range .Pages.ByWeight -}}
+        {{- $sorted = $sorted | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range $noLevel.ByWeight -}}
+      {{- $sorted = $sorted | append . -}}
+    {{- end -}}
+    {{- range $p := $sorted -}}
+      {{- $baseName := "" -}}
+      {{- with $p.File -}}{{- $baseName = .ContentBaseName -}}{{- end -}}
+      {{- $isPres := hasPrefix $baseName "presentation_" -}}
+      {{- $isExcluded := or $isPres (eq $p.Params.skipOnFullContent true) (eq $p.Params.polycopieExclude true) (eq $p.Params.type "polycopie") -}}
+      {{- if not $isExcluded -}}
+        {{- $ordered = $ordered | append (dict "page" $p "group" $g.label) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 print:block">
+    {{ if $hasSidebar }}
+      <aside class="hidden lg:block print:hidden lg:col-span-3 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overflow-x-hidden pr-2 border-r border-base-300/70">
+        {{ $sidebar }}
+      </aside>
+    {{ end }}
+
+    <article class="{{ $articleCols }} min-w-0">
+      <div class="action-bar action-bar-compact print:hidden">
+        <a href="{{ .RelPermalink }}" class="btn btn-ghost btn-sm gap-1.5 whitespace-nowrap">← Retour au module</a>
+        <button type="button" class="btn btn-primary btn-sm gap-1.5 whitespace-nowrap" onclick="window.print()">
+          🖨️ Imprimer / PDF
+        </button>
+      </div>
+
+      <div class="print-cover-page hidden">
+        <div class="print-cover-top">
+          <div class="print-cover-eyebrow">Polycopié complet</div>
+          <div class="print-cover-title">{{ .Title }}</div>
+          {{ with .Params.subtitle }}
+            <p class="print-cover-subtitle">{{ . }}</p>
+          {{ end }}
+        </div>
+        <div class="print-cover-rule"></div>
+        <div class="print-cover-meta">
+          <div class="print-cover-meta-item">
+            <span class="print-cover-meta-label">Auteur</span>
+            <span class="print-cover-meta-value">{{ site.Params.author | default "Henri Larget" }}</span>
+          </div>
+          <div class="print-cover-meta-item">
+            <span class="print-cover-meta-label">Plateforme</span>
+            <span class="print-cover-meta-value">h91.co</span>
+          </div>
+          <div class="print-cover-meta-item">
+            <span class="print-cover-meta-label">Année</span>
+            <span class="print-cover-meta-value">{{ now.Year }}</span>
+          </div>
+          <div class="print-cover-meta-item">
+            <span class="print-cover-meta-label">Licence</span>
+            <span class="print-cover-meta-value">CC BY-NC-SA 4.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="print:hidden">
+        <h1 class="title mb-2">{{ .Title }}</h1>
+        {{ with .Params.subtitle }}
+          <p class="text-base-content/75 text-lg mt-1 mb-5">{{ . }}</p>
+        {{ end }}
+      </div>
+
+      <div class="prose max-w-none">
+        {{- if gt (len $ordered) 0 -}}
+          <section class="polycopie-toc">
+            <h2 id="sommaire">Sommaire</h2>
+            <ol>
+              {{- range $idx, $item := $ordered -}}
+                {{- $p := $item.page -}}
+                <li>
+                  <a href="#chap-{{ add $idx 1 }}">{{ $p.Title }}</a>
+                  <span class="text-xs opacity-65"> — {{ $item.group }}</span>
+                </li>
+              {{- end -}}
+            </ol>
+          </section>
+
+          {{- range $idx, $item := $ordered -}}
+            {{- $p := $item.page -}}
+            {{- $html := $p.Content -}}
+            {{- if $p.Store.Get "hasMermaid" -}}
+              {{- $.Store.Set "hasMermaid" true -}}
+            {{- end -}}
+            {{- /* Normalize relative image paths (../images/ or ./images/) against this module root */ -}}
+            {{- $htmlStr := printf "%s" $html -}}
+            {{- $htmlStr = replaceRE `src="\.\./images/` `src="images/` $htmlStr -}}
+            {{- $htmlStr = replaceRE `src="\./images/` `src="images/` $htmlStr -}}
+            {{- $htmlStr = replaceRE `src="images/` (printf `src="%simages/` $.RelPermalink) $htmlStr -}}
+            <div class="pagebreak"></div>
+            <section id="chap-{{ add $idx 1 }}" class="polycopie-chapter">
+              <h2>{{ add $idx 1 }}. {{ $p.Title }}</h2>
+              {{ $htmlStr | safeHTML }}
+            </section>
+          {{- end -}}
+        {{- else -}}
+          <p>Aucun chapitre disponible pour ce module.</p>
+        {{- end -}}
+      </div>
+    </article>
+  </div>
+{{ end }}

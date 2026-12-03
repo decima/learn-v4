@@ -1,0 +1,17 @@
+{{- $pages := . -}}
+{{- $current := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $pages = .pages -}}
+  {{- $current = .current -}}
+{{- end -}}
+{{- range $pages -}}
+  {{- $isActive := and $current (eq .RelPermalink $current.RelPermalink) -}}
+  <li>
+    <a href="{{ .RelPermalink }}"
+       class="{{ if $isActive }}active bg-primary/10 text-primary font-semibold{{ end }}"
+       {{ if $isActive }}aria-current="page"{{ end }}>
+      {{ partial "icon.html" . }}
+      <span>{{ partial "title.html" . }}</span>
+    </a>
+  </li>
+{{- end -}}

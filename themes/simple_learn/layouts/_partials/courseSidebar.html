@@ -1,0 +1,112 @@
+{{- if not .Params.hideSidebar -}}
+{{- $current := . -}}
+{{- $root := . -}}
+{{- if .Params.courseRoot -}}
+  {{- $root = . -}}
+{{- else -}}
+  {{- $found := false -}}
+  {{- range .Ancestors -}}
+    {{- if and (not $found) .Params.courseRoot -}}
+      {{- $root = . -}}
+      {{- $found = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $found -}}
+    {{- if .IsSection -}}
+      {{- $root = . -}}
+    {{- else if .Parent -}}
+      {{- $root = .Parent -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if and $root (not $root.IsHome) -}}
+  {{- $allPages := $root.RegularPagesRecursive -}}
+  {{- $hasItems := or (gt (len $allPages) 0) (and $root.Params.sidebarBySection (gt (len $root.Sections) 0)) -}}
+  {{- if $hasItems -}}
+    <h2 class="subtitle mt-2 mb-3">
+      <a href="{{ $root.RelPermalink }}" class="hover:text-primary transition-colors">
+        {{- partial "title.html" $root -}}
+      </a>
+    </h2>
+    <ul class="menu menu-xs w-full px-0">
+      {{- if $root.Params.sidebarBySection -}}
+        {{- range $sec := $root.Sections.ByWeight -}}
+          {{- $secPages := $sec.RegularPagesRecursive -}}
+          {{- if gt (len $secPages) 0 -}}
+            <li>
+              <details open>
+                <summary class="font-semibold text-base-content/90">
+                  {{ partial "icon.html" (dict "Kind" "folder") }}
+                  {{ partial "title.html" $sec }}
+                </summary>
+                <ul>
+                  {{- partial "menuPageItems.html" (dict "pages" (slice $sec) "current" $current) -}}
+                  {{- range (($secPages.GroupByParam "type") | append (dict "Key" "" "Pages" (where $secPages "Params.type" nil))) -}}
+                    {{- if ne 0 (len .Pages) -}}
+                      {{- range (.Pages.GroupByParam "level") -}}
+                        {{- partial "menuPageItems.html" (dict "pages" .Pages.ByWeight "current" $current) -}}
+                      {{- end -}}
+                      {{- $noLevel := where .Pages "Params.level" nil -}}
+                      {{- partial "menuPageItems.html" (dict "pages" $noLevel.ByWeight "current" $current) -}}
+                    {{- end -}}
+                  {{- end -}}
+                </ul>
+              </details>
+            </li>
+          {{- else -}}
+            {{- partial "menuPageItems.html" (dict "pages" (slice $sec) "current" $current) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- else -}}
+        {{- range (($allPages.GroupByParam "type") | append (dict "Key" "" "Pages" (where $allPages "Params.type" nil))) -}}
+          {{- if ne 0 (len .Pages) -}}
+            {{- $groupLabel := .Key -}}
+            {{- if or (eq $groupLabel "1_course") (eq $groupLabel "1_courses") -}}
+              {{- $groupLabel = "Cours" -}}
+            {{- else if eq $groupLabel "2_exercise" -}}
+              {{- $groupLabel = "Exercices / TPs" -}}
+            {{- else if eq $groupLabel "3_evaluation" -}}
+              {{- $groupLabel = "Évaluation" -}}
+            {{- else if eq $groupLabel "polycopie" -}}
+              {{- $groupLabel = "Polycopié" -}}
+            {{- else if eq $groupLabel "syllabus" -}}
+              {{- $groupLabel = "Déroulé Qualiopi" -}}
+            {{- else if eq $groupLabel "Resources" -}}
+              {{- $groupLabel = "Ressources" -}}
+            {{- else if not $groupLabel -}}
+              {{- $groupLabel = "Voir aussi" -}}
+            {{- else -}}
+              {{- $groupLabel = $groupLabel | title -}}
+            {{- end -}}
+            <li>
+              <details open>
+                <summary class="font-semibold text-base-content/90">
+                  {{ partial "icon.html" (dict "Kind" "folder") }}
+                  {{ $groupLabel }}
+                </summary>
+                <ul>
+                  {{- range (.Pages.GroupByParam "level") -}}
+                    {{- partial "menuPageItems.html" (dict "pages" .Pages "current" $current) -}}
+                  {{- end -}}
+                  {{- $noLevel := where .Pages "Params.level" nil -}}
+                  {{- partial "menuPageItems.html" (dict "pages" $noLevel.ByWeight "current" $current) -}}
+                </ul>
+              </details>
+            </li>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with $root.OutputFormats.Get "polycopie" -}}
+        {{- $isPolyActive := hasSuffix $current.RelPermalink "/polycopie.html" -}}
+        <li class="mt-2 pt-2 border-t border-base-300/70">
+          <a href="{{ .RelPermalink }}" class="{{ if $isPolyActive }}active bg-primary/10 text-primary font-semibold{{ else }}font-medium{{ end }}"{{ if $isPolyActive }} aria-current="page"{{ end }}>
+            {{ partial "icon.html" (dict "Kind" "file") }}
+            <span>Polycopié complet</span>
+          </a>
+        </li>
+      {{- end -}}
+    </ul>
+  {{- end -}}
+{{- end -}}
+{{- end -}}

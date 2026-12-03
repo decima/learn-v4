@@ -1,0 +1,25 @@
+{{- if eq .Type "alert" -}}
+  {{- $alertLevel := dict
+    "note" (dict "color" "alert-info" "label" "Note")
+    "tip" (dict "color" "alert-success" "label" "Astuce")
+    "important" (dict "color" "alert-important" "label" "Important")
+    "warning" (dict "color" "alert-warning" "label" "Attention")
+    "caution" (dict "color" "alert-error" "label" "Prudence")
+  -}}
+  {{- $type := cond (index $alertLevel .AlertType) .AlertType "note" -}}
+  {{- $currentAlert := index $alertLevel $type -}}
+  {{- $title := or .AlertTitle (index $currentAlert "label") -}}
+  {{- $color := index $currentAlert "color" -}}
+
+<div role="alert" class="callout my-4 not-prose alert alert-outline {{ $color }} flex items-start gap-3">
+<div class="shrink-0 mt-0.5">{{ partial "icon.html" (dict "Kind" (printf "alerts/%s" $type)) }}</div>
+<div class="flex-1 min-w-0">
+<div class="font-bold text-base mb-1">{{ $title }}</div>
+{{- with .Text }}
+<div class="callout-body text-sm leading-relaxed">{{ . }}</div>
+{{- end }}
+</div>
+</div>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

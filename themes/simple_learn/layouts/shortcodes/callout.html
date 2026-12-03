@@ -1,0 +1,32 @@
+{{- $alertLevel := dict
+  "note" (dict "color" "alert-info" "label" "Note")
+  "tip" (dict "color" "alert-success" "label" "Astuce")
+  "important" (dict "color" "alert-important" "label" "Important")
+  "warning" (dict "color" "alert-warning" "label" "Attention")
+  "caution" (dict "color" "alert-error" "label" "Prudence")
+-}}
+{{- $rawType := "note" -}}
+{{- $customTitle := "" -}}
+{{- $showIcon := true -}}
+{{- if .IsNamedParams -}}
+  {{- $rawType = .Get "type" | default "note" | lower -}}
+  {{- $customTitle = .Get "title" | default "" -}}
+  {{- if eq (.Get "icon") "false" -}}
+    {{- $showIcon = false -}}
+  {{- end -}}
+{{- else if gt (len .Params) 0 -}}
+  {{- $rawType = .Get 0 | default "note" | lower -}}
+{{- end -}}
+{{- $type := cond (isset $alertLevel $rawType) $rawType "note" -}}
+{{- $currentAlert := index $alertLevel $type -}}
+{{- $title := or $customTitle (index $currentAlert "label") -}}
+{{- $color := index $currentAlert "color" -}}
+<div role="alert" class="callout my-4 not-prose alert alert-outline {{ $color }} flex items-start gap-3">
+{{- if $showIcon }}
+<div class="shrink-0 mt-0.5">{{ partial "icon.html" (dict "Kind" (printf "alerts/%s" $type)) }}</div>
+{{- end }}
+<div class="flex-1 min-w-0">
+<div class="font-bold text-base mb-1">{{ $title | markdownify }}</div>
+<div class="callout-body prose prose-sm max-w-none leading-relaxed">{{ .Inner | .Page.RenderString }}</div>
+</div>
+</div>

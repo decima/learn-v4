@@ -1,0 +1,24 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ with (or .Params.description .Params.subtitle) }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<title>{{ if .IsHome }}{{ site.Title }} — Plateforme de cours{{ else if eq .Kind "404" }}Page introuvable (404) | {{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('h91-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'h91-dark' : 'h91-light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'h91-light');
+    }
+  })();
+</script>
+{{ partial "head/css.html" . }}
+{{- if and (not .IsHome) (ne (.Params.printLayout | default "portrait") "landscape") }}
+{{- $printTitle := .Title | plainify | htmlUnescape | replaceRE `[\r\n\f]+` " " | strings.TrimSpace -}}
+{{- $printTitle = replace $printTitle `\` `\\` -}}
+{{- $printTitle = replace $printTitle `"` `\"` -}}
+{{- $printTitle = replace $printTitle `<` `\003c ` -}}
+{{ printf `<style media="print">@page { @top-left { content: "%s"; } }</style>` $printTitle | safeHTML }}
+{{- end }}
+{{ partialCached "head/js.html" . }}

@@ -1,0 +1,10 @@
+{{- $icon := resources.Get (printf "icons/%s.svg" .Kind) -}}
+{{- if $icon -}}
+{{- $isAlert := strings.HasPrefix (printf "%v" .Kind) "alerts/" -}}
+{{- if $isAlert -}}
+<img class="h-4 w-4 image inline" src="{{ $icon.RelPermalink }}" alt="" aria-hidden="true"/>
+{{- else -}}
+{{- $svg := replaceRE "<svg\\b" "<svg class=\"h-4 w-4 inline shrink-0 h91-ui-icon\" fill=\"currentColor\" aria-hidden=\"true\"" ($icon.Content | strings.TrimSpace) 1 -}}
+{{ $svg | safeHTML }}
+{{- end -}}
+{{- end -}}
