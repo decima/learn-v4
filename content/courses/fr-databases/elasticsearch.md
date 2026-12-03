@@ -265,18 +265,39 @@ POST /boardgames/_search
 
 ---
 
+## Au-delà des mots-clés : la pertinence sur-mesure
+
+Un moteur de recherche moderne ne se limite pas au texte exact (cf. *Relevant Search*) :
+
+- **Recherche phonétique (par son)** : des analyseurs comme **Soundex** ou **Double Metaphone** encodent les mots selon leur prononciation — on retrouve *« Schwarzenegger »* en tapant *« Shwarzeneger »* ou *« Smith »* en tapant *« Smyth »*, même quand `fuzziness` échoue.
+- **Proximité numérique & temporelle (*decay functions*)** : au lieu d'un filtre binaire brutal (`prix <= 50 €`), on note plus haut ce qui est **proche** d'une cible (ex. *« un jeu d'environ 45 min »*, *« un article récent »* ou *« un concert près d'Annecy »* via une courbe gaussienne).
+- **Analyse linguistique** : *stemming* (`manger` / `mangé` / `mangeons`), suppression des mots vides (*stopwords*) et dictionnaires de **synonymes** métier.
+
+---
+
 ## Les limites du Full-Text & la Recherche Vectorielle
 
 Le Full-Text (BM25) est **lexical** : il compare des **mots**, pas du **sens**.
 Si un utilisateur cherche *« un jeu coopératif contre une épidémie mondiale »* mais que la fiche du jeu dit *« virulent diseases breaking out across the globe »*, BM25 ne fait pas le lien. Il renvoie quand même des centaines de résultats, **mais hors sujet** : les fiches qui partagent par hasard quelques mots de la phrase (`un`, `une`, `jeu`…).
 
-### Qu'est-ce qu'un vecteur (*Embedding*) ?
+---
 
-Un modèle d'IA (modèle d'embedding) transforme un texte en une **liste de nombres** (ex: 384 dimensions) qui encode son **sens** dans un espace géométrique :
+## La vectorisation : des mots dans un espace géométrique
 
-- Deux textes au sens proche ont des vecteurs **proches** (même sans aucun mot en commun, et même dans **deux langues différentes** avec un modèle multilingue).
-- On mesure cette proximité par **similarité cosinus** (l'angle entre deux vecteurs : proche de `1` = même sens).
-- Pour éviter de comparer des millions de vecteurs un par un, Elasticsearch utilise un index de graphe **HNSW** (*Hierarchical Navigable Small World*) pour trouver les **k plus proches voisins (`kNN`)** en quelques millisecondes.
+{{< columns >}}
+{{< column width="45%" >}}
+Un modèle d'IA (*embedding*) transforme chaque mot ou phrase en **coordonnées** (un vecteur de ex. **384 nombres**) dans un espace où **proximité = proximité de sens** :
+
+- Les concepts liés se regroupent en **amas (*clusters*)** : `Chien`, `Chat`, `Chiot` sont voisins, loin de `Voiture` et `Camion`.
+- Les relations de sens deviennent géométriques : `Roi − Homme + Femme ≈ Reine`.
+- **Similarité cosinus** : plus l'angle θ entre deux vecteurs est petit (`cos ≈ 1`), plus leur sens est proche — **même dans deux langues différentes**.
+- Index **HNSW** : retrouve les **k plus proches voisins (`kNN`)** en quelques millisecondes sans tout parcourir.
+{{< /column >}}
+
+{{< column width="55%" >}}
+{{< figure src="images/vector_space.svg" alt="Projection d'ensembles de mots dans un espace vectoriel" width="100%" align="center" >}}
+{{< /column >}}
+{{< /columns >}}
 
 ---
 

@@ -36,7 +36,7 @@ En reprenant la logique de [Exercice 1](/courses/fr-data-struct/exercices/3_tp_l
 1. À l'aide d'une boucle et d'un `RPUSH`, insérer dans une liste Redis nommée `students_ex1` :
 
 ```javascript
-['Henri','Evann','Clément','Thomas','Nathan','Sacha','Killian','Muhammed','Eliott','Céleste','Basile','Noam','Anh Hiep','Lucas','Ninon']
+['Henri', 'Alice', 'Bob', 'Chloé', 'David', 'Emma', 'Gabriel', 'Inès', 'Jules', 'Léa', 'Léo']
 ```
 
 Pour éviter les doublons d'insertion, vous pouvez utiliser les fonctions `LTRIM` (ou `DEL`) pour vider la liste et `LLEN` pour en connaître la taille.
@@ -51,7 +51,7 @@ En reprenant la logique de [Exercice 2](/courses/fr-data-struct/exercices/3_tp_l
 1. À l'aide d'une boucle et d'un `RPUSH`, insérer dans une liste Redis nommée `students_ex2` :
 
 ```javascript
-['Henri','Evann','Clément','Thomas','Nathan','Sacha','Killian','Muhammed','Eliott','Céleste','Basile','Noam','Anh Hiep','Lucas','Ninon']
+['Henri', 'Alice', 'Bob', 'Chloé', 'David', 'Emma', 'Gabriel', 'Inès', 'Jules', 'Léa', 'Léo']
 ```
 
 2. En vous aidant uniquement des fonctions Redis `RPUSH`, `LPOP` et `LLEN`, **sans tableau JS intermédiaire (uniquement des listes Redis)**, inversez l'ordre des étudiants.
