@@ -17,6 +17,7 @@ SEEDERS = {
     "dnd5e_fr": SEEDS_DIR / "seed_elasticsearch_dnd5e_fr.py",
     "festivals": SEEDS_DIR / "seed_elasticsearch_festivals.py",
     "lego": SEEDS_DIR / "seed_neo4j_lego.py",
+    "students": SEEDS_DIR / "seed_neo4j_students.py",
 }
 
 

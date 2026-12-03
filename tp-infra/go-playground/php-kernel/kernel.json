@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/opt/jupyter/bin/python3",
+    "/opt/php-kernel/php_kernel.py",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "PHP 8.5",
+  "language": "php"
+}

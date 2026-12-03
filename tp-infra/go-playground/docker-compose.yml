@@ -1,0 +1,35 @@
+services:
+  go-playground:
+    build:
+      context: .
+      additional_contexts:
+        datasets: ../../resources/db
+    container_name: tp-go-playground
+    restart: unless-stopped
+    environment:
+      TEACHER_ACCOUNT: ${TEACHER_ACCOUNT:-decima}
+      STUDENT_COUNT: ${STUDENT_COUNT:-15}
+      PLAYGROUND_TOKEN: ${PLAYGROUND_TOKEN:-}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?lancer avec --env-file ../.env}@tp-redis:6379
+      MONGO_URI: mongodb://students:${MONGO_STUDENT_PASSWORD:?lancer avec --env-file ../.env}@tp-mongodb:27017/?authSource=admin
+      PG_HOST: tp-postgres
+      PG_STUDENT_PASSWORD: ${PG_STUDENT_PASSWORD:?lancer avec --env-file ../.env}
+      NEO4J_URL: bolt://tp-neo4j:7687
+      NEO4J_STUDENT_PASSWORD: ${NEO4J_STUDENT_PASSWORD:?lancer avec --env-file ../.env}
+      ES_URL: http://tp-elasticsearch:9200
+      EMBEDDER_URL: http://tp-embedder:8085
+    ports:
+      - "${GO_PLAYGROUND_PORT:-8888}:8888"
+    volumes:
+      - go_playground_notebooks:/notebooks
+    networks:
+      - default
+      - tp-bdd
+
+volumes:
+  go_playground_notebooks:
+
+networks:
+  tp-bdd:
+    name: tp-infra_tp-bdd
+    external: true

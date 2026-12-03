@@ -1,0 +1,14 @@
+{
+  "name": "redis_tp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "colors": "^1.4.0",
+    "dotenv": "^18.0.10",
+    "redis": "^6.4.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}

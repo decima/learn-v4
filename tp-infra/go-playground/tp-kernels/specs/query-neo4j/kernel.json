@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/jupyter/bin/python3",
+    "/opt/tp-kernels/query_kernel.py",
+    "neo4j",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "Neo4j",
+  "language": "cypher"
+}

@@ -34,7 +34,7 @@ python3 -u seeds/seed_all.py
 
 Options utiles :
 - Un seul ou plusieurs datasets : `python3 -u seeds/seed_all.py --only space_travel,festivals`
-- Datasets disponibles : `space_travel`, `imdb`, `boardgames`, `dnd5e_fr`, `festivals`, `lego`
+- Datasets disponibles : `space_travel`, `imdb`, `boardgames`, `dnd5e_fr`, `festivals`, `lego`, `students` (bases Neo4j personnelles)
 - Catalogue LEGO complet : `python3 -u seeds/seed_all.py --only lego --full`
 
 ## Outils pédagogiques complémentaires
@@ -44,6 +44,20 @@ Options utiles :
 python3 search-lab/server.py
 # -> http://localhost:8090
 ```
+
+## Playground Jupyter (`go-playground/`)
+
+Kernels Go, PHP, **Redis (Node)**, **MongoDB (Node)**, **PostgreSQL** (SQL direct), **Neo4j** (Cypher direct) et **Elasticsearch** (HTTP direct, avec `"EMBED(texte)"`). La stack `tp-infra` doit être démarrée avant (réseau `tp-infra_tp-bdd`).
+
+```bash
+cd go-playground
+docker compose --env-file ../.env up -d --build
+python3 -m unittest discover -s tp-kernels
+```
+
+Les kernels Node écrivent chaque cellule dans `<compte>/<redis|mongodb>/exercices/exN.js`, puis lancent `node index.js exN`. `// exercice:N` sépare les déclarations partagées (au-dessus) du code exécuté (en dessous). `etuN` utilise la base Redis `N` et `etuN_tpmongo` ; le formateur utilise la base Redis `31`.
+
+Les kernels de requête directe choisissent la base dans le marqueur (`-- exercice:2 base:imdb`, `// exercice:2 base:lego`), par défaut celle du compte. Affichage limité à 100 lignes, requêtes à 60 s (`QUERY_TIMEOUT`).
 
 ## Sécurité avant exposition publique
 
@@ -55,7 +69,18 @@ python3 search-lab/server.py
 ## Reset complet entre deux promotions
 
 ```bash
+# 1. Ajuster STUDENT_COUNT dans .env, puis charger la configuration
+set -a; . ./.env; set +a
+
+# 2. Bases de données (attendre que tous les services soient healthy avant le seed)
 docker compose down -v
-docker compose up -d
+docker compose up -d --wait
 python3 -u seeds/seed_all.py
+
+# 3. Playground : supprime TOUS les notebooks, y compris ceux du formateur
+cd go-playground
+docker compose --env-file ../.env down -v
+docker compose --env-file ../.env up -d --build
 ```
+
+Les comptes créés sont `TEACHER_ACCOUNT` (`decima`) et `etu1` à `etuN`. Pour ajouter des étudiants sans reset, augmenter `STUDENT_COUNT`, recharger `.env`, puis lancer `python3 -u seeds/seed_all.py --only students` et `docker compose --env-file ../.env up -d` dans `go-playground/`.
