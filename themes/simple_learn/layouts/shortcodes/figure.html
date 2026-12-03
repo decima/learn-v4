@@ -1,0 +1,21 @@
+{{- $srcRaw := .Get "src" | default "" -}}
+{{- $src := partial "resolveUrl.html" (dict "page" .Page "url" $srcRaw) -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $width := .Get "width" | default "" -}}
+{{- if and $width (findRE "^[0-9]+$" $width) -}}
+  {{- $width = printf "%spx" $width -}}
+{{- end -}}
+{{- $align := .Get "align" | default "" -}}
+{{- $caption := or (.Get "caption") (.Get "title") -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $link := .Get "link" | default "" -}}
+<figure class="{{ if eq $align "center" }}text-center mx-auto{{ end }} {{ $class }} my-4">
+{{- if $link -}}
+<a href="{{ $link | safeURL }}"{{ if or (hasPrefix $link "http://") (hasPrefix $link "https://") }} target="_blank" rel="noopener noreferrer"{{ end }}>
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{- with $width }} style="width: {{ . }}; max-width: 100%;"{{ end }} class="{{ if eq $align "center" }}mx-auto {{ end }}rounded-lg" loading="lazy" />
+{{- if $link -}}</a>{{- end -}}
+{{- with $caption }}
+<figcaption>{{ . | markdownify }}</figcaption>
+{{- end }}
+</figure>

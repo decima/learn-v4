@@ -1,10 +1,3 @@
-# Quarto build outputs
-_site/
-.quarto/
-*_cache/
-*_files/
-*.typ
-
 # Python
 __pycache__/
 *.pyc
@@ -20,8 +13,12 @@ Thumbs.db
 .idea/
 .vscode/
 
-/.quarto/
-**/*.quarto_ipynb
-
 # Sandbox router logs
 .run-*.log
+
+# Hugo & Node build artifacts
+node_modules/
+public/
+resources/_gen/
+.hugo_build.lock
+hugo_stats.json

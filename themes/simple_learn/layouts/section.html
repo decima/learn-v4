@@ -1,0 +1,87 @@
+{{ define "main" }}
+  {{- $sidebar := partial "courseSidebar.html" . -}}
+  {{- $hasSidebar := ne (strings.TrimSpace $sidebar) "" -}}
+  {{- $showToc := and (ne .Params.toc false) (ne .Params.HideTOC true) -}}
+  {{- $tocHtml := .TableOfContents -}}
+  {{- $hasToc := and $showToc (ne (strings.TrimSpace $tocHtml) "") (ne (strings.TrimSpace $tocHtml) "<nav id=\"TableOfContents\"></nav>") -}}
+
+  {{- $articleCols := "lg:col-span-12" -}}
+  {{- if and $hasSidebar $hasToc -}}
+    {{- $articleCols = "lg:col-span-7" -}}
+  {{- else if or $hasSidebar $hasToc -}}
+    {{- $articleCols = "lg:col-span-9" -}}
+  {{- end -}}
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 print:block">
+    {{ if $hasSidebar }}
+      <aside class="hidden lg:block print:hidden lg:col-span-3 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overflow-x-hidden pr-2 border-r border-base-300/70">
+        {{ $sidebar }}
+      </aside>
+    {{ end }}
+
+    <article class="{{ $articleCols }} min-w-0">
+      {{ if or (eq .Section "courses") (eq .Section "formations") (eq .Section "guide") .Params.slides }}
+        {{ partial "actionBar.html" . }}
+      {{ end }}
+
+      <h1 class="title mb-2">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}
+        <p class="text-base-content/75 text-lg mt-1 mb-5">{{ . }}</p>
+      {{ end }}
+
+      {{ with .Content }}
+        <div class="prose max-w-none mb-8">
+          {{ . }}
+        </div>
+      {{ end }}
+
+      {{ if and (not .Params.hideSectionListing) (or (gt (len .Pages) 0) (gt (len .Sections) 0)) }}
+        {{ if eq .Section "courses" }}
+          {{ range ((.RegularPagesRecursive.GroupByParam "type") | append (dict "Key" "" "Pages" (where .RegularPagesRecursive "Params.type" nil))) }}
+            {{ if ne 0 (len .Pages) }}
+              {{ $groupLabel := .Key }}
+              {{ if or (eq $groupLabel "1_course") (eq $groupLabel "1_courses") }}
+                {{ $groupLabel = "Cours" }}
+              {{ else if eq $groupLabel "2_exercise" }}
+                {{ $groupLabel = "Exercices / TPs" }}
+              {{ else if eq $groupLabel "3_evaluation" }}
+                {{ $groupLabel = "Évaluation" }}
+              {{ else if eq $groupLabel "polycopie" }}
+                {{ $groupLabel = "Polycopié" }}
+              {{ else if eq $groupLabel "syllabus" }}
+                {{ $groupLabel = "Déroulé Qualiopi" }}
+              {{ else if eq $groupLabel "Resources" }}
+                {{ $groupLabel = "Ressources" }}
+              {{ else if not $groupLabel }}
+                {{ $groupLabel = "Contenu" }}
+              {{ else }}
+                {{ $groupLabel = $groupLabel | title }}
+              {{ end }}
+              <h2 class="title_subsection mt-8 mb-3 flex items-center gap-2">
+                {{ partial "icon.html" (dict "Kind" "folder") }}
+                <span>{{ $groupLabel }}</span>
+              </h2>
+              {{ range (.Pages.GroupByParam "level") }}
+                {{ partial "sectionItems.html" .Pages }}
+              {{ end }}
+              {{ $noLevel := where .Pages "Params.level" nil }}
+              {{ partial "sectionItems.html" $noLevel.ByWeight }}
+            {{ end }}
+          {{ end }}
+        {{ else if gt (len .Pages) 0 }}
+          <h2 class="title_subsection mt-8 mb-3">Dans cette section</h2>
+          {{ partial "sectionItems.html" .Pages.ByWeight }}
+        {{ end }}
+      {{ end }}
+    </article>
+
+    {{ if $hasToc }}
+      <aside class="hidden lg:block print:hidden lg:col-span-2 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto pl-2">
+        <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-base-content/60 mb-2">Sur cette page</h2>
+        <div class="text-xs toc-nav">
+          {{ $tocHtml }}
+        </div>
+      </aside>
+    {{ end }}
+  </div>
+{{ end }}

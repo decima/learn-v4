@@ -12,6 +12,8 @@ from fastembed import TextEmbedding
 
 MODEL_NAME = os.environ.get("EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 PORT = int(os.environ.get("PORT", "8085"))
+# Mot de passe affiché dans les exemples de la page (échappé pour être inséré dans un <script>)
+PASSWORD_JS = json.dumps(os.environ.get("EMBEDDER_PASSWORD") or "MOT_DE_PASSE").replace("<", "\\u003c")
 
 print(f"[embedder] Loading model {MODEL_NAME} ...")
 MODEL = TextEmbedding(model_name=MODEL_NAME)
@@ -22,43 +24,88 @@ INDEX_HTML = f"""<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>TP Elasticsearch — Générateur de vecteurs ({MODEL_NAME})</title>
+  <title>API Embeddings — Générateur de vecteurs ({MODEL_NAME})</title>
   <style>
-    body {{ font-family: ui-monospace, monospace; max-width: 820px; margin: 2rem auto; padding: 0 1rem; }}
-    textarea {{ width: 100%; height: 90px; font-family: inherit; padding: .6rem; }}
-    button {{ margin-top: .6rem; padding: .5rem 1rem; cursor: pointer; font-weight: bold; }}
-    pre {{ background: #f4f4f5; padding: 1rem; overflow-x: auto; max-height: 360px; border: 1px solid #d4d4d8; }}
+    body {{ font-family: ui-monospace, monospace; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #18181b; }}
+    h1, h2 {{ margin-top: 1.8rem; }}
+    textarea {{ width: 100%; height: 90px; font-family: inherit; padding: .6rem; box-sizing: border-box; }}
+    button {{ margin-top: .6rem; margin-right: .4rem; padding: .5rem 1rem; cursor: pointer; font-weight: bold; }}
+    pre {{ background: #f4f4f5; padding: 1rem; overflow-x: auto; max-height: 320px; border: 1px solid #d4d4d8; border-radius: 4px; }}
+    code {{ background: #f4f4f5; padding: .15rem .3rem; border-radius: 3px; }}
+    pre code {{ background: none; padding: 0; }}
+    .meta {{ color: #52525b; font-size: .9rem; margin-top: .4rem; }}
+    hr {{ border: none; border-top: 1px solid #e4e4e7; margin: 2rem 0; }}
   </style>
 </head>
 <body>
-  <h1>Générateur de vecteurs — TP Elasticsearch</h1>
-  <p>Modèle : <code>{MODEL_NAME}</code> ({DIMS} dimensions, multilingue FR/EN)</p>
+  <h1>Générateur de vecteurs (Embeddings)</h1>
+  <p>Modèle : <code>{MODEL_NAME}</code> (<strong>{DIMS}</strong> dimensions, multilingue FR/EN)</p>
+
   <textarea id="q" placeholder="Ex: un jeu coopératif pour sauver le monde d'une épidémie"></textarea><br>
-  <button onclick="run()">Générer le snippet kNN Kibana</button>
-  <button onclick="copyOut()">Copier</button>
-  <pre id="out">Le snippet Elasticsearch kNN apparaîtra ici...</pre>
+  <button onclick="run()">Générer le vecteur</button>
+  <button onclick="copyOut()">Copier le vecteur</button>
+  <div id="meta" class="meta"></div>
+  <pre id="out">Le tableau JSON du vecteur apparaîtra ici...</pre>
+
+  <hr>
+
+  <h2>Documentation API</h2>
+  <p>Endpoints disponibles sur <code id="base-url"></code> :</p>
+  <ul>
+    <li><code>GET /health</code> — statut du service, modèle et nombre de dimensions.</li>
+    <li><code>POST /embed</code> — vectorise un texte (<code>{{ "text": "..." }}</code> → <code>{{ "vector": [...], "dims": {DIMS} }}</code>).</li>
+    <li><code>POST /embed-batch</code> — vectorise une liste de textes (<code>{{ "texts": ["...", "..."] }}</code> → <code>{{ "vectors": [[...]], "dims": {DIMS} }}</code>).</li>
+  </ul>
+
+  <h3>Exemple <code>curl</code></h3>
+  <pre><code id="doc-curl"></code></pre>
+
+  <h3>Exemple JavaScript (<code>fetch</code>)</h3>
+  <pre><code id="doc-fetch"></code></pre>
+
   <script>
+    const ORIGIN = window.location.origin;
+    const PASSWORD = {PASSWORD_JS};
+    document.getElementById('base-url').textContent = ORIGIN;
+    document.getElementById('doc-curl').textContent =
+`curl -s -u ":${{PASSWORD}}" -X POST ${{ORIGIN}}/embed \\
+  -H "Content-Type: application/json" \\
+  -d '{{"text": "un jeu coopératif pour sauver le monde d\\u0027une épidémie"}}'`;
+
+    document.getElementById('doc-fetch').textContent =
+`const res = await fetch("${{ORIGIN}}/embed", {{
+  method: "POST",
+  headers: {{
+    "Content-Type": "application/json",
+    "Authorization": "Basic " + btoa(":${{PASSWORD}}")
+  }},
+  body: JSON.stringify({{
+    text: "un jeu coopératif pour sauver le monde d'une épidémie"
+  }})
+}});
+const {{ vector, dims }} = await res.json();
+console.log(dims, vector);`;
+
     async function run() {{
       const text = document.getElementById('q').value.trim();
       if (!text) return;
       document.getElementById('out').textContent = 'Calcul du vecteur...';
-      const r = await fetch('/embed', {{
+      document.getElementById('meta').textContent = '';
+      const t0 = performance.now();
+      const r = await fetch(ORIGIN + '/embed', {{
         method: 'POST',
+        credentials: 'same-origin',
         headers: {{ 'Content-Type': 'application/json' }},
         body: JSON.stringify({{ text, mode: 'query' }})
       }});
+      if (!r.ok) {{
+        document.getElementById('out').textContent = `Erreur HTTP ${{r.status}} : ${{await r.text()}}`;
+        return;
+      }}
       const data = await r.json();
-      const snippet = `POST /boardgames/_search\\n` + JSON.stringify({{
-        size: 5,
-        _source: ["name", "year_published", "categories", "mechanics", "rating_average"],
-        knn: {{
-          field: "embedding",
-          query_vector: data.vector,
-          k: 10,
-          num_candidates: 100
-        }}
-      }}, null, 2);
-      document.getElementById('out').textContent = snippet;
+      const ms = Math.round(performance.now() - t0);
+      document.getElementById('meta').textContent = `${{data.dims}} dimensions · ${{ms}} ms`;
+      document.getElementById('out').textContent = JSON.stringify(data.vector);
     }}
     function copyOut() {{
       navigator.clipboard.writeText(document.getElementById('out').textContent);

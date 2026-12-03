@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/jupyter/bin/python3",
+    "/opt/tp-kernels/node_kernel.py",
+    "redis",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "Redis (Node)",
+  "language": "javascript"
+}

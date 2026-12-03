@@ -1,16 +1,17 @@
 services:
-  # One-shot full build (HTML + PDFs Typst + Slides Reveal.js) into local _site/
+  # One-shot full build (HTML + CSS/JS + Slides Bespoke) into local public/
   build:
     build:
       context: .
       target: builder
     volumes:
       - .:/site
+      - /site/node_modules
     working_dir: /site
     command: >
-      sh -c "python3 scripts/generate_syllabi.py
-      && python3 scripts/generate_polycopies.py
-      && quarto render"
+      sh -c "([ -d node_modules ] || npm ci)
+      && python3 scripts/generate_syllabi.py
+      && hugo --gc --minify --cleanDestinationDir"
 
   # Live-reloading local preview server (http://localhost:4200)
   preview:
@@ -19,15 +20,18 @@ services:
       target: builder
     volumes:
       - .:/site
+      - /site/node_modules
     working_dir: /site
     ports:
       - "4200:4200"
-    command: quarto preview --host 0.0.0.0 --port 4200 --no-browser
+    command: >
+      sh -c "([ -d node_modules ] || npm ci)
+      && hugo server --bind 0.0.0.0 --port 4200 --baseURL http://localhost:4200 --appendPort=false --disableFastRender"
 
-  # Lightweight static server for compiled _site/ (http://localhost:8080)
+  # Lightweight static server for compiled public/ (http://localhost:8080)
   web:
     image: nginx:alpine
     volumes:
-      - ./_site:/usr/share/nginx/html:ro
+      - ./public:/usr/share/nginx/html:ro
     ports:
       - "8080:80"

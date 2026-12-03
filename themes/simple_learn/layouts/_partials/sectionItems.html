@@ -1,0 +1,23 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+  {{- range . -}}
+    <a href="{{ .RelPermalink }}" class="module-card group no-underline hover:no-underline">
+      <div>
+        <h3 class="text-lg font-bold text-base-content group-hover:text-primary transition-colors flex items-center gap-2 mt-0 mb-2">
+          {{ partial "icon.html" . }}
+          <span>{{ partial "title.html" . }}</span>
+        </h3>
+        <p class="text-sm text-base-content/75 m-0">
+          {{- with .Params.description -}}
+            {{ . | safeHTML }}
+          {{- else with .Params.subtitle -}}
+            {{ . }}
+          {{- else with .Params.summary -}}
+            {{ . }}
+          {{- else -}}
+            {{ .Plain | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | strings.Truncate 200 }}
+          {{- end -}}
+        </p>
+      </div>
+    </a>
+  {{- end -}}
+</div>

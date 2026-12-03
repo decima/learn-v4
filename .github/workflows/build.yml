@@ -1,4 +1,4 @@
-name: Build & Audit Quarto Site
+name: Build & Audit Hugo Site
 
 on:
   push:
@@ -13,6 +13,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -21,16 +30,14 @@ jobs:
       - name: Install PyYAML
         run: pip install pyyaml
 
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.147.3"
+          extended: true
 
-      - name: Generate syllabi & polycopiés
-        run: |
-          python3 scripts/generate_syllabi.py
-          python3 scripts/generate_polycopies.py
+      - name: Build site (syllabi + polycopiés + Hugo)
+        run: make build
 
-      - name: Audit sources & tp-infra
-        run: python3 scripts/audit_site.py
-
-      - name: Render Quarto site (HTML + PDF Typst + Slides)
-        run: quarto render
+      - name: Audit content, links, images & tp-infra
+        run: make check

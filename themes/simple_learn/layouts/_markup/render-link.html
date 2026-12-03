@@ -1,0 +1,30 @@
+{{- $dest := .Destination -}}
+{{- $isExternal := or (hasPrefix $dest "http://") (hasPrefix $dest "https://") -}}
+{{- $isSpecial := or (hasPrefix $dest "mailto:") (hasPrefix $dest "tel:") (hasPrefix $dest "#") (hasPrefix $dest "javascript:") -}}
+{{- $href := $dest -}}
+
+{{- if and (not $isExternal) (not $isSpecial) -}}
+  {{- $parts := split $dest "#" -}}
+  {{- $target := index $parts 0 -}}
+  {{- $frag := "" -}}
+  {{- if gt (len $parts) 1 -}}
+    {{- $frag = printf "#%s" (delimit (after 1 $parts) "#") -}}
+  {{- end -}}
+
+  {{- $resolvedPage := false -}}
+  {{- if $target -}}
+    {{- $resolvedPage = .PageInner.GetPage $target -}}
+    {{- if and (not $resolvedPage) (hasSuffix $target ".md") -}}
+      {{- $resolvedPage = .PageInner.GetPage (strings.TrimSuffix ".md" $target) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if $resolvedPage -}}
+    {{- $href = printf "%s%s" $resolvedPage.RelPermalink $frag -}}
+  {{- else -}}
+    {{- $resolvedPath := partial "resolveUrl.html" (dict "page" .Page "url" $target) -}}
+    {{- $href = printf "%s%s" $resolvedPath $frag -}}
+  {{- end -}}
+{{- end -}}
+
+<a href="{{ $href | safeURL }}"{{- if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end -}}{{- with .Title }} title="{{ . }}"{{ end -}}{{- with .Attributes.class }} class="{{ . }}"{{ end -}}{{- with .Attributes.download }} download="{{ . }}"{{ end -}}>{{- with .Text }}{{ . }}{{ end -}}</a>

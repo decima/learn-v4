@@ -1,0 +1,18 @@
+{{- $polyOut := .OutputFormats.Get "polycopie" -}}
+{{- $showPolyBtn := and $polyOut (not (hasSuffix .RelPermalink "/polycopie.html")) -}}
+<div class="action-bar{{ if and (not .Params.slides) (not $showPolyBtn) }} action-bar-compact{{ end }} print:hidden">
+  <button type="button" class="btn btn-primary btn-sm gap-1.5 whitespace-nowrap" onclick="window.print()">
+    🖨️ Imprimer / PDF
+  </button>
+  {{ if $showPolyBtn }}
+    <a href="{{ $polyOut.RelPermalink }}" class="btn btn-outline btn-primary btn-sm gap-1.5 whitespace-nowrap">
+      📚 Polycopié complet
+    </a>
+  {{ end }}
+  {{ if .Params.slides }}
+    <button type="button" class="btn btn-outline btn-primary btn-sm gap-1.5 whitespace-nowrap" onclick="startPresentation('#presentation')">
+      🖥️ Mode Slides
+    </button>
+    {{ partial "slides.html" . }}
+  {{ end }}
+</div>

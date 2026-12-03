@@ -1,0 +1,26 @@
+{{- $dest := .Destination -}}
+{{- $isExternal := or (hasPrefix $dest "http://") (hasPrefix $dest "https://") (hasPrefix $dest "data:") -}}
+{{- $src := $dest -}}
+{{- $qWidth := "" -}}
+{{- $qAlign := "" -}}
+
+{{- if not $isExternal -}}
+  {{- $u := urls.Parse $dest -}}
+  {{- $qWidth = $u.Query.Get "width" -}}
+  {{- $qAlign = $u.Query.Get "align" -}}
+  {{- $cleanPath := $u.Path -}}
+  {{- $src = partial "resolveUrl.html" (dict "page" .Page "url" $cleanPath) -}}
+{{- end -}}
+
+{{- $width := or (.Attributes.width) $qWidth -}}
+{{- if and $width (findRE "^[0-9]+$" (printf "%v" $width)) -}}
+  {{- $width = printf "%vpx" $width -}}
+{{- end -}}
+{{- $align := or (.Attributes.align) $qAlign -}}
+
+<figure class="{{ if eq $align "center" }}text-center mx-auto{{ end }} my-4">
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{- with $width }} style="width: {{ . }}; max-width: 100%;"{{ end }} class="{{ if eq $align "center" }}mx-auto {{ end }}rounded-lg" loading="lazy" />
+{{- with .Title }}
+<figcaption>{{ . | markdownify }}</figcaption>
+{{- end }}
+</figure>

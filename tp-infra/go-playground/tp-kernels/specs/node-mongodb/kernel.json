@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/jupyter/bin/python3",
+    "/opt/tp-kernels/node_kernel.py",
+    "mongodb",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "MongoDB (Node)",
+  "language": "javascript"
+}

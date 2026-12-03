@@ -1,0 +1,82 @@
+{{- $page := . -}}
+{{- $raw := replace .RawContent "\r\n" "\n" -}}
+{{- $lines := split $raw "\n" -}}
+{{- $s := newScratch -}}
+{{- $s.Set "slides" (slice) -}}
+{{- $s.Set "buf" (slice) -}}
+{{- $s.Set "inFence" false -}}
+{{- $s.Set "fenceChar" "" -}}
+{{- $s.Set "fenceLen" 0 -}}
+
+{{- range $lines -}}
+  {{- $line := . -}}
+  {{- $inFence := $s.Get "inFence" -}}
+  {{- if not $inFence -}}
+    {{- if findRE "^[ ]{0,3}(`{3,}[^`]*|~{3,}.*)$" $line -}}
+      {{- $marker := replaceRE "^[ ]{0,3}(`{3,}|~{3,}).*$" "$1" $line -}}
+      {{- $s.Set "inFence" true -}}
+      {{- $s.Set "fenceChar" (substr $marker 0 1) -}}
+      {{- $s.Set "fenceLen" (len $marker) -}}
+      {{- $s.Set "buf" (($s.Get "buf") | append $line) -}}
+    {{- else if findRE "^[ ]{0,3}---[ \\t]*$" $line -}}
+      {{- $chunk := delimit ($s.Get "buf") "\n" -}}
+      {{- if ne (strings.TrimSpace $chunk) "" -}}
+        {{- $s.Set "slides" (($s.Get "slides") | append $chunk) -}}
+      {{- end -}}
+      {{- $s.Set "buf" (slice) -}}
+    {{- else -}}
+      {{- $s.Set "buf" (($s.Get "buf") | append $line) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $fc := $s.Get "fenceChar" -}}
+    {{- $fl := $s.Get "fenceLen" -}}
+    {{- $closePattern := printf "^[ ]{0,3}%s{%d,}[ \\t]*$" $fc $fl -}}
+    {{- if findRE $closePattern $line -}}
+      {{- $s.Set "inFence" false -}}
+      {{- $s.Set "fenceChar" "" -}}
+      {{- $s.Set "fenceLen" 0 -}}
+    {{- end -}}
+    {{- $s.Set "buf" (($s.Get "buf") | append $line) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $lastChunk := delimit ($s.Get "buf") "\n" -}}
+{{- if ne (strings.TrimSpace $lastChunk) "" -}}
+  {{- $s.Set "slides" (($s.Get "slides") | append $lastChunk) -}}
+{{- end -}}
+
+{{- $slides := $s.Get "slides" -}}
+{{- $cover := partial "resolveUrl.html" (dict "page" $page "url" ($page.Param "cover")) -}}
+
+<div class="presentation-container hidden print:hidden" role="dialog" aria-modal="true" aria-label="Présentation : {{ $page.Title }}">
+  <div class="presentation-controls">
+    <button type="button" class="presentation-nav-btn" onclick="window.deck && window.deck.prev()" aria-label="Diapositive précédente" title="Diapositive précédente (←)">←</button>
+    <span class="presentation-counter" id="presentation-counter">1 / {{ add (len $slides) 1 }}</span>
+    <button type="button" class="presentation-nav-btn" onclick="window.deck && window.deck.next()" aria-label="Diapositive suivante" title="Diapositive suivante (→)">→</button>
+    <button type="button" class="presentation-exit" onclick="exitPresentation()" aria-label="Quitter le mode slides">
+      ✕ Quitter (Échap)
+    </button>
+  </div>
+
+  <article class="presentation" id="presentation">
+    <section class="presentation-cover{{ if $cover }} has-cover{{ end }}"
+      {{- if $page.Param "hideTitle" }} data-hide-title="true"{{ end }}
+      {{- if $cover }}
+        style="background-image: url('{{ $cover | safeURL }}'); background-size: cover; background-position: center;"
+      {{- end }}>
+      {{- if not ($page.Param "hideTitle") -}}
+        <div class="presentation-cover-card">
+          <h1>{{ partial "titleBr.html" $page }}</h1>
+        </div>
+      {{- end -}}
+    </section>
+
+    {{- range $k, $v := $slides }}
+      <section class="prose max-w-none">
+        <div class="slide-body">
+          {{ $v | $page.RenderString | replaceRE "(<h[1-6][^>]+)id=\\\"[^\"]+\\\"" "$1" | safeHTML }}
+        </div>
+      </section>
+    {{- end }}
+  </article>
+</div>
